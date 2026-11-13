@@ -27,19 +27,17 @@ public extension OpenAISyncAPIResource.FilesSyncResource {
     func list(
         parameters: FilesListParameters? = nil,
         requestOptions: RequestOptions? = nil
-    ) throws -> SyncThrowingPages<FilesListParameters, FileResult> {
+    ) throws -> SyncThrowingPages<FilesListPage> {
         let url = try clientOption.getServerUrl(path: "/files")
         return try SyncThrowingPages(parameters: parameters ?? FilesListParameters()) { [clientOption] parameters in
-            let result: SyncThrowingPages<FilesListParameters, FileResult> = try OpenAISession.shared.SyncResponse(
+            let result: FilesListPage = try OpenAISession.shared.SyncResponse(
                 url,
                 payload: parameters,
                 requestOptions: requestOptions,
                 clientOption: clientOption,
                 method: .get
             )
-            var next = parameters
-            if let last = result.data.last { next.after = last.id }
-            return (page: result, next: next)
+            return result
         }
     }
     /// Fetch one file's metadata.

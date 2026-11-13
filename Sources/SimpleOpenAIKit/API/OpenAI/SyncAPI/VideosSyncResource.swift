@@ -27,19 +27,17 @@ public extension OpenAISyncAPIResource.VideosSyncResource {
     func list(
         parameters: VideoListParameters? = nil,
         requestOptions: RequestOptions? = nil
-    ) throws -> SyncThrowingPages<VideoListParameters, VideoResult> {
+    ) throws -> SyncThrowingPages<VideoListPage> {
         let url = try clientOption.getServerUrl(path: "/videos")
         return try SyncThrowingPages(parameters: parameters ?? VideoListParameters()) { [clientOption] parameters in
-            let result: SyncThrowingPages<VideoListParameters, VideoResult> = try OpenAISession.shared.SyncResponse(
+            let result: VideoListPage = try OpenAISession.shared.SyncResponse(
                 url,
                 payload: parameters,
                 requestOptions: requestOptions,
                 clientOption: clientOption,
                 method: .get
             )
-            var next = parameters
-            if let last = result.data.last { next.after = last.id }
-            return (page: result, next: next)
+            return result
         }
     }
     /// Fetch one video's status and metadata.

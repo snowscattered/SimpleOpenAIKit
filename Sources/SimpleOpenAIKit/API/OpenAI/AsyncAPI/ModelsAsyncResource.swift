@@ -11,17 +11,17 @@ public extension OpenAIAsyncAPIResource.ModelsAsyncResource {
     /// List every model the key can reach, in one page.
     func list(
         requestOptions: RequestOptions? = nil
-    ) async throws -> AsyncThrowingPages<String?, ModelResult> {
+    ) async throws -> AsyncThrowingPages<ModelListPage> {
         let url = try clientOption.getServerUrl(path: "/models")
-        return try await AsyncThrowingPages(parameters: nil) { [clientOption] parameters in
-            let result: AsyncThrowingPages<String?, ModelResult> = try await OpenAISession.shared.AsyncResponse(
+        return try await AsyncThrowingPages(parameters: ModelListParameters()) { [clientOption] _ in
+            let result: ModelListPage = try await OpenAISession.shared.AsyncResponse(
                 url,
                 payload: nil as String?,
                 requestOptions: requestOptions,
                 clientOption: clientOption,
                 method: .get
             )
-            return (page: result, next: nil)
+            return result
         }
     }
     /// Fetch one model's metadata.

@@ -32,3 +32,16 @@ public struct FileDeleted {
     public let id: String
     public let deleted: Bool
 }
+
+// MARK: - List
+@BaseModelNoWithExtra
+@PublicInit
+public struct FilesListPage: PageProtocol {
+    public let data: [FileResult]
+    public let has_more: Bool?
+    public func next_page_param(param: FilesListParameters) -> FilesListParameters? {
+        var param = param
+        param.after = self.data.last?.id
+        return param
+    }
+}

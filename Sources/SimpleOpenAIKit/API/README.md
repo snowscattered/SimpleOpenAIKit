@@ -29,7 +29,7 @@ Names follow the provider's REST path: `client.chat.completions` is `/chat/compl
 | --- | --- | --- |
 | one-shot | `throws -> Result` | `async throws -> Result` |
 | streaming | `SyncThrowingStream<Result, any Error>` | `AsyncThrowingStream<Result, any Error>` |
-| paged lists | `SyncThrowingPages<Parameters, Item>` | `AsyncThrowingPages<Parameters, Item>` |
+| paged lists | `SyncThrowingPages<Page>` | `AsyncThrowingPages<Page>` |
 | websocket | `connect(completion:)` | `conntent(completion:)` |
 
 The async websocket entry point is spelled `conntent` today, while the sync one is `connect`.
@@ -105,12 +105,14 @@ try stream.forEach { chunk in
 
 ## Paged lists
 
-`list` on a paged endpoint hands back an iterator of decoded items. Each request receives the current
-parameters value and returns a page plus the parameters for the next request. Iteration stops when a
-page reports `has_more == false` or comes back empty.
+`list` on a paged endpoint hands back an iterator of decoded items. Its `Page` conforms to
+`PageProtocol`: the page carries `data` and `has_more`, and creates the parameters for the following
+request. The wrapper exposes that page through dynamic member lookup and updates it as iteration crosses
+page boundaries. Iteration stops when a page reports `has_more == false` or has no next parameter.
 
 ```swift
 let files = try await openAIAsyncClient.files.list(parameters: .init(limit: 5))
+print(files.data)
 for try await file in files {
     print(file)
 }

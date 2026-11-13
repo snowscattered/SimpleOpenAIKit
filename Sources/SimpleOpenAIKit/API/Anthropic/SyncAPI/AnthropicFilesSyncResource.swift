@@ -32,23 +32,21 @@ public extension AnthropicSyncAPIResource.FilesSyncResource {
     func list(
         parameters: AnthropicFilesListParameters? = nil,
         requestOptions: RequestOptions? = nil
-    ) throws -> SyncThrowingPages<AnthropicFilesListParameters, AnthropicFileResult> {
+    ) throws -> SyncThrowingPages<AnthropicFilesListPage> {
         let url = try clientOption.getServerUrl(path: "/v1/files")
         return try SyncThrowingPages(parameters: parameters ?? AnthropicFilesListParameters()) { [clientOption] parameters in
             var options = requestOptions ?? RequestOptions()
             if let workspace_id = parameters.workspace_id {
                 options.extra_headers = ["workspace_id": workspace_id] | options.extra_headers
             }
-            let result: SyncThrowingPages<AnthropicFilesListParameters, AnthropicFileResult> = try AnthropicSession.shared.SyncResponse(
+            let result: AnthropicFilesListPage = try AnthropicSession.shared.SyncResponse(
                 url,
                 payload: parameters,
                 requestOptions: options,
                 clientOption: clientOption,
                 method: .get
             )
-            var next = parameters
-            next.page = result.next_page
-            return (page: result, next: next)
+            return result
         }
     }
 

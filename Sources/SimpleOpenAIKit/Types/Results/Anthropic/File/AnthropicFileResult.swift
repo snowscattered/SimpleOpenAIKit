@@ -27,3 +27,17 @@ public struct AnthropicFileDeletedResult {
     public static let type: String = "file_deleted"
     public let id: String
 }
+
+// MARK: - List
+@BaseModelNoWithExtra
+@PublicInit
+public struct AnthropicFilesListPage: PageProtocol {
+    public let data: [AnthropicFileResult]
+    public let has_more: Bool?
+    public let next_page: [String]?
+    public func next_page_param(param: AnthropicFilesListParameters) -> AnthropicFilesListParameters? {
+        var param = param
+        param.page = self.next_page
+        return param
+    }
+}

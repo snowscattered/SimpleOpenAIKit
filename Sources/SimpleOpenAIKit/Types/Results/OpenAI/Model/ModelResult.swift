@@ -24,3 +24,14 @@ public struct ModelDeletedResult {
     public let deleted: Bool
     public let object: String
 }
+
+// MARK: - List
+@BaseModelNoWithExtra
+@PublicInit
+public struct ModelListPage: PageProtocol {
+    public let data: [ModelResult]
+    public let has_more: Bool?
+    public func next_page_param(param: ModelListParameters) -> ModelListParameters? {
+        return nil
+    }
+}

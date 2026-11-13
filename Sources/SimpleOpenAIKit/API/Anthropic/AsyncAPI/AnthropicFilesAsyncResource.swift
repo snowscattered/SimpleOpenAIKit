@@ -32,23 +32,21 @@ public extension AnthropicAsyncAPIResource.FilesAsyncResource {
     func list(
         parameters: AnthropicFilesListParameters? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> AsyncThrowingPages<AnthropicFilesListParameters, AnthropicFileResult> {
+    ) async throws -> AsyncThrowingPages<AnthropicFilesListPage> {
         let url = try clientOption.getServerUrl(path: "/v1/files")
         return try await AsyncThrowingPages(parameters: parameters ?? AnthropicFilesListParameters()) { [clientOption] parameters in
             var options = requestOptions ?? RequestOptions()
             if let workspace_id = parameters.workspace_id {
                 options.extra_headers = ["workspace_id": workspace_id] | options.extra_headers
             }
-            let result: AsyncThrowingPages<AnthropicFilesListParameters, AnthropicFileResult> = try await AnthropicSession.shared.AsyncResponse(
+            let result: AnthropicFilesListPage = try await AnthropicSession.shared.AsyncResponse(
                 url,
                 payload: parameters,
                 requestOptions: options,
                 clientOption: clientOption,
                 method: .get
             )
-            var next = parameters
-            next.page = result.next_page
-            return (page: result, next: next)
+            return result
         }
     }
 

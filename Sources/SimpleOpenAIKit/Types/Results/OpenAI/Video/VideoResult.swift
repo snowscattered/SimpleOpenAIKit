@@ -47,3 +47,16 @@ public struct VideoDeleteResult {
     public var id: String
     public var deleted: Bool
 }
+
+// MARK: - List
+@BaseModelNoWithExtra
+@PublicInit
+public struct VideoListPage: PageProtocol {
+    public let data: [VideoResult]
+    public let has_more: Bool?
+    public func next_page_param(param: VideoListParameters) -> VideoListParameters? {
+        var param = param
+        param.after = self.data.last?.id
+        return param
+    }
+}

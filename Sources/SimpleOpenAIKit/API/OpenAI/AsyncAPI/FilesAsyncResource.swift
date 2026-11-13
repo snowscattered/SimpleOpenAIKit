@@ -27,19 +27,17 @@ public extension OpenAIAsyncAPIResource.FilesAsyncResource {
     func list(
         parameters: FilesListParameters? = nil,
         requestOptions: RequestOptions? = nil
-    ) async throws -> AsyncThrowingPages<FilesListParameters, FileResult> {
+    ) async throws -> AsyncThrowingPages<FilesListPage> {
         let url = try clientOption.getServerUrl(path: "/files")
         return try await AsyncThrowingPages(parameters: parameters ?? FilesListParameters()) { [clientOption] parameters in
-            let result: AsyncThrowingPages<FilesListParameters, FileResult> = try await OpenAISession.shared.AsyncResponse(
+            let result: FilesListPage = try await OpenAISession.shared.AsyncResponse(
                 url,
                 payload: parameters,
                 requestOptions: requestOptions,
                 clientOption: clientOption,
                 method: .get
             )
-            var next = parameters
-            if let last = result.data.last { next.after = last.id }
-            return (page: result, next: next)
+            return result
         }
     }
     /// Fetch one file's metadata.
