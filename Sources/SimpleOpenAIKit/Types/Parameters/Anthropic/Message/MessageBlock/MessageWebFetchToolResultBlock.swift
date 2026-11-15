@@ -46,4 +46,8 @@ public struct MessageWebFetchToolResultBlock {
     public var tool_use_id: String
     public var cache_control: MessageCacheControlEphemeral?
     public var caller: MessageCaller?
+    
+    // Extension By Deepseek
+    public var kind: String?
+    public var signature: String?
 }

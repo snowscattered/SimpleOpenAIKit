@@ -39,11 +39,11 @@ struct SharedPayload {
 }
 
 extension SharedPayload {
-    mutating func afterDecode() {
+    mutating func afterDecode() throws {
         hookCount += 1
     }
 
-    mutating func beforeEncode() {
+    mutating func beforeEncode() throws {
         hookCount += 10
     }
 }

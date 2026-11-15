@@ -9,9 +9,12 @@ import Foundation
 import SimpleCodableMacro
 
 @BaseModelWithExtra
-@PublicInit
 public struct CustomMessage {
     public var role: String
+    public init(role: String, extra: [String: BaseType] = [:]) {
+        self.role = role
+        self.extra = extra
+    }
 }
 
 @CodableByConstant(field: "role", defaultCase: "custom")
@@ -28,16 +31,16 @@ public enum ChatMessage {
 }
 
 public extension ChatMessage {
-    static func developer(_ text: String) -> Self {
-        .developer(.init(content: .string(text)))
+    static func developer(_ content: ChatStringOrTextContent) -> Self {
+        .developer(.init(content: content))
     }
-    static func system(_ text: String) -> Self {
-        .system(.init(content: .string(text)))
+    static func system(_ content: ChatStringOrTextContent) -> Self {
+        .system(.init(content: content))
     }
-    static func user(_ text: String) -> Self {
-        .user(.init(content: .string(text)))
+    static func user(_ content: ChatStringOrContent) -> Self {
+        .user(.init(content: content))
     }
-    static func assistant(_ text: String, reason: String?) -> Self {
-        .assistant(.init(content: .string(text), reasoning_content: reason))
+    static func assistant(_ content: ChatStringOrAssistantContent, reason: String?) -> Self {
+        .assistant(.init(content: content, reasoning_content: reason))
     }
 }

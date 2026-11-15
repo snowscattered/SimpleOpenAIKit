@@ -22,11 +22,7 @@ public struct MessageCacheControlEphemeral {
 }
 
 // MARK: - System
-@SingleOrArray
-public enum MessageSystem {
-    case string(String)
-    case array([MessageTextBlock])
-}
+public typealias MessageSystem = MessageStringOrTextContent
 
 // MARK: - Tool Choice
 @BaseModelNoWithExtra

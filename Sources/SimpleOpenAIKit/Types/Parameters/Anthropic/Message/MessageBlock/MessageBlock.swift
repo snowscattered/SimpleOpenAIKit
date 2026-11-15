@@ -48,3 +48,10 @@ public extension MessageBlock {
     }
     // ...
 }
+
+// MARK: - Message Content Input
+@SingleOrArray
+public enum MessageContent {
+    case string(String)
+    case array([MessageBlock])
+}

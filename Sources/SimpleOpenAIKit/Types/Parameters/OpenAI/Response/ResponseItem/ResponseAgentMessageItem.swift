@@ -8,13 +8,6 @@
 import Foundation
 import SimpleCodableMacro
 
-public typealias ResponseAgentMessageContent = ResponseContent
-@SingleOrArray
-public enum ResponseAgentMessageItemContent {
-    case string(String)
-    case array([ResponseAgentMessageContent])
-}
-
 // Codex Agent
 @BaseModelNoWithExtra
 @PublicInit
@@ -23,12 +16,12 @@ public struct ResponseAgentMessageItem {
     public var id: String?
     public var author: String?
     public var recipient: String?
-    public var content: [ResponseAgentMessageContent]
+    public var content: [ResponseContent]
     public var status: ResponseItemStatusLiteral?
 }
 extension ResponseAgentMessageItem {
     public func toInputMessage() -> ResponseMessage {
-        var content = [] as [ ResponseMessageInputContent ]
+        var content = [] as [ResponseContent]
         for i in self.content {
             switch i {
             case .encrypted_content(let c):

@@ -9,10 +9,14 @@ import Foundation
 import SimpleCodableMacro
 
 // MARK: - Item
-@SingleOrArray
-public enum ResponseInputOrItems {
-    case string(String)
-    case array([ResponseInputItem])
+@CodableLiteral
+public enum ResponsePromptCacheBreakpointModel: String {
+    case explicit
+}
+@BaseModelNoWithExtra
+@PublicInit
+public struct ResponsePromptCacheBreakpoint {
+    public var model: ResponsePromptCacheBreakpointModel
 }
 
 @CodableLiteral

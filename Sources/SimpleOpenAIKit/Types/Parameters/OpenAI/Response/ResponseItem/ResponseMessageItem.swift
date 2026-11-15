@@ -43,15 +43,6 @@ public enum ResponsePhase: String {
     case commentary
     case final_answer
 }
-// MARK: - EasyInputMessage
-public typealias ResponseMessageInputContent = ResponseContent
-
-@SingleOrArray
-public enum ResponseMessageInputItemContent {
-    case string(String)
-    case array([ResponseMessageInputContent])
-}
-
 @CodableLiteral
 public enum ResponseEasyInputMessageRoleLiteral: String {
     case user, assistant, system, developer
@@ -73,7 +64,7 @@ public enum ResponseOutputMessageContent {
 public struct ResponseEasyInputMessage {
     public static let type: String = "message"
     public var role: ResponseEasyInputMessageRoleLiteral
-    public var content: ResponseMessageInputItemContent
+    public var content: ResponseStringOrItemContent
     public var phase: ResponsePhase?
 }
 @BaseModelNoWithExtra
@@ -81,7 +72,7 @@ public struct ResponseEasyInputMessage {
 public struct ResponseMessage {
     public static let type: String = "message"
     public var role: ResponseMessageRole // No Assistant
-    public var content: [ResponseMessageInputContent]
+    public var content: [ResponseContent]
     public var status: ResponseItemStatusLiteral?
 }
 @BaseModelNoWithExtra

@@ -58,4 +58,8 @@ public struct ResponseWebSearchItem {
     public var id: String
     public var action: WebSearchAction
     public var status: WebSearchStatus
+    
+    // Extension By Deepseek
+    public var kind: String?
+    public var signature: String?
 }

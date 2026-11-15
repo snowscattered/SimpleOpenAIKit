@@ -8,13 +8,6 @@
 import Foundation
 import SimpleCodableMacro
 
-// MARK: - Message Content Input
-@SingleOrArray
-public enum MessageContent {
-    case string(String)
-    case array([MessageBlock])
-}
-
 // MARK: - Message
 @CodableLiteral
 public enum MessageRole: String {

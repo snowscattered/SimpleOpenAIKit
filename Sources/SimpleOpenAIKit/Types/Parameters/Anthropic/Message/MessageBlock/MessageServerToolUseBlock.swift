@@ -29,4 +29,7 @@ public struct MessageServerToolUseBlock {
     public var input: [String: BaseType]
     public var caller: MessageCaller?
     public var cache_control: MessageCacheCreation?
+    
+    // Extension By Deepseek
+    public var kind: String?
 }
