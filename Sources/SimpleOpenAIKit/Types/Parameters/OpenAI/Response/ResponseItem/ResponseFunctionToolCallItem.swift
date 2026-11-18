@@ -34,9 +34,9 @@ public struct ResponseFunctionToolCallItem {
     public var call_id: String
     @BaseModelFieldAlias("async_")
     public var async: Bool?
+    public var namespace: String?
     public var name: String
     public var arguments: String
-    public var namespace: String?
     public var caller: ResponseFunctionToolCaller?
     public var status: ResponseItemStatusLiteral?
 }
