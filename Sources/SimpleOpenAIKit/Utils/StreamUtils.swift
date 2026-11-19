@@ -28,27 +28,32 @@ private func EventConversion<T: Decodable & Sendable>(
 ///
 /// When `T` is `Data` the SSE framing is skipped and raw chunks are yielded, which is what binary
 /// downloads such as speech or video use.
+func syncStreamResponse(
+    _ type: Data.Type = Data.self,
+    request: URLRequest
+) throws -> SyncThrowingStream<Data, any Error> {
+    try URLSession.shared.syncStreamData(request).conversion { chunk throws in .yield(chunk) }
+}
+
 func syncStreamResponse<T: Decodable & Sendable>(
     _ type: T.Type = T.self,
     request: URLRequest
 ) throws -> SyncThrowingStream<T, any Error> {
-    if T.self == Data.self {
-        return try URLSession.shared.syncStreamData(request).conversion {
-            chunk throws in .yield(chunk as! T)
-        }
-    }
-    return try URLSession.shared.syncSSE(request).conversion(EventConversion)
+    try URLSession.shared.syncSSE(request).conversion(EventConversion)
 }
 
+
 /// Awaitable counterpart of `syncStreamResponse`.
+func asyncStreamResponse(
+    _ type: Data.Type = Data.self,
+    request: URLRequest
+) async throws -> AsyncThrowingStream<Data, any Error> {
+    try await URLSession.shared.asyncStreamData(request).conversion { chunk throws in .yield(chunk) }
+}
+
 func asyncStreamResponse<T: Decodable & Sendable>(
     _ type: T.Type = T.self,
     request: URLRequest
 ) async throws -> AsyncThrowingStream<T, any Error> {
-    if T.self == Data.self {
-        return try await URLSession.shared.asyncStreamData(request).conversion {
-            chunk throws in .yield(chunk as! T)
-        }
-    }
-    return try await URLSession.shared.asyncSSE(request).conversion(EventConversion)
+    try await URLSession.shared.asyncSSE(request).conversion(EventConversion)
 }

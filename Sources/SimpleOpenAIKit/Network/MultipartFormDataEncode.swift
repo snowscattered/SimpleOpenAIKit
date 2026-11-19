@@ -95,28 +95,28 @@ extension MultipartFormDataEncodeContainer {
             switch entry.part {
             case .content(let data, let contentType):
                 let contentTypeHeader = contentType.map { "Content-Type: \($0)\r\n" } ?? ""
-                let header = (
+                let header = Data((
                     "--\(boundary)\r\n" +
                     "Content-Disposition: form-data; name=\"\(entry.name)\"\r\n" +
                     contentTypeHeader +
                     "\r\n"
-                ).data(using: .utf8)!
+                ).utf8)
                 append(header)
                 append(data)
-                append("\r\n".data(using: .utf8)!)
+                append(Data("\r\n".utf8))
             case .file(let file):
-                let header = (
+                let header = Data((
                     "--\(boundary)\r\n" +
                     "Content-Disposition: form-data; name=\"\(entry.name)\"; filename=\"\(file.name)\"\r\n" +
                     "Content-Type: \(file.mimeType)\r\n\r\n"
-                ).data(using: .utf8)!
+                ).utf8)
                 append(header)
                 inputStreams.append(file.raw)
                 contentLength += file.size
-                append("\r\n".data(using: .utf8)!)
+                append(Data("\r\n".utf8))
             }
         }
-        let ending = "--\(boundary)--\r\n".data(using: .utf8)!
+        let ending = Data("--\(boundary)--\r\n".utf8)
         append(ending)
         return (inputStreams, contentLength)
     }
@@ -229,8 +229,6 @@ private extension MultipartEncoder {
             let nestedEncoder = MultipartEncoder(codingPath: nestedPath(forKey: key), encoder: encoder)
             return nestedEncoder.unkeyedContainer()
         }
-        
-        //    mutating func superEncoder() -> Encoder { return MultipartEncoder(codingPath: nestedPath(forKey: AnyCodingKey(stringValue: "super") as! K), encoder: encoder) }
         func superEncoder() -> any Encoder { return MultipartEncoder(codingPath: codingPath, encoder: encoder) }
         func superEncoder(forKey key: K) -> any Encoder { return MultipartEncoder(codingPath: nestedPath(forKey: key), encoder: encoder) }
     }
