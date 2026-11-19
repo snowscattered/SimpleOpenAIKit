@@ -42,7 +42,7 @@ public extension ResponseContent {
 }
 
 @SingleOrArray
-public enum ResponseStringOrItemContent {
+public enum ResponseStringOrContent {
     case string(String)
     case array([ResponseContent])
 }

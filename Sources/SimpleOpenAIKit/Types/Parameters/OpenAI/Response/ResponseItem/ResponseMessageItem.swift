@@ -64,7 +64,7 @@ public enum ResponseOutputMessageContent {
 public struct ResponseEasyInputMessage {
     public static let type: String = "message"
     public var role: ResponseEasyInputMessageRoleLiteral
-    public var content: ResponseStringOrItemContent
+    public var content: ResponseStringOrContent
     public var phase: ResponsePhase?
 }
 @BaseModelNoWithExtra

@@ -13,7 +13,7 @@ import SimpleCodableMacro
 public struct ResponseCreateParameters {
     public var model: String
     public var instructions: String?
-    public var input: ResponseInputOrItems?
+    public var input: ResponseInput?
     public var stream: Bool?
     public var previous_response_id: String?
     public var conversation: ResponseConversation?

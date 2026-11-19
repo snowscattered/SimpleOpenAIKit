@@ -11,7 +11,7 @@ import SimpleCodableMacro
 @BaseModelWithExtra(encodeExtra: false)
 @PublicInit
 public struct DecisionCreateParameters {
-    public var input: DecisionInputOrMessages
+    public var input: DecisionInput
     public var model: String
     public var questions: [DecisionQuestion]
     public var safety_identifier: String?

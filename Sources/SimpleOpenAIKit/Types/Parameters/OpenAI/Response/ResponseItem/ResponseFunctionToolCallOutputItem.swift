@@ -16,7 +16,7 @@ public struct ResponseFunctionToolCallOutputItem {
     public var call_id: String?
     public var namespace: String?
     public var name: String?
-    public var output: ResponseStringOrItemContent
+    public var output: ResponseStringOrContent
     public var caller: ResponseFunctionToolCaller?
     public var status: ResponseItemStatusLiteral?
 }

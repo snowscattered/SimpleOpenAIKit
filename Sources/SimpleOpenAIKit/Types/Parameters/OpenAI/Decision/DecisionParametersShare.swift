@@ -10,11 +10,11 @@ import SimpleCodableMacro
 
 @BaseModelNoWithExtra
 @PublicInit
-public struct DecisionInputText {
+public struct DecisionInputTextPart {
     public static let type: String = "input_text"
     public var text: String
 }
-extension DecisionInputText: ExpressibleByStringLiteral {
+extension DecisionInputTextPart: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) {
         self.init(text: value)
     }
@@ -27,12 +27,12 @@ public enum DecisionInputImageDetail: String {
 
 @BaseModelNoWithExtra
 @PublicInit
-public struct DecisionInputImage {
+public struct DecisionInputImagePart {
     public static let type: String = "input_image"
     public var image_url: String
     public var detail: DecisionInputImageDetail?
 }
-extension DecisionInputImage: ExpressibleByStringLiteral {
+extension DecisionInputImagePart: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) {
         self.init(image_url: value)
     }
@@ -40,8 +40,8 @@ extension DecisionInputImage: ExpressibleByStringLiteral {
 
 @CodableByConstant
 public enum DecisionInputPart {
-    case input_text(DecisionInputText)
-    case input_image(DecisionInputImage)
+    case input_text(DecisionInputTextPart)
+    case input_image(DecisionInputImagePart)
 }
 
 @SingleOrArray
@@ -52,14 +52,14 @@ public enum DecisionInputMessageContent {
 
 @BaseModelNoWithExtra
 @PublicInit
-public struct DecisionInputMessageParam {
+public struct DecisionInputMessage {
     public static let role: String = "user"
     public static let type: String = "message"
     public var content: DecisionInputMessageContent
 }
 
 @SingleOrArray
-public enum DecisionInputOrMessages {
+public enum DecisionInput {
     case string(String)
-    case array([DecisionInputMessageParam])
+    case array([DecisionInputMessage])
 }

@@ -27,22 +27,22 @@ public enum ResponseInputItem {
 }
 
 public extension ResponseInputItem {
-    static func developer(_ content: ResponseStringOrItemContent) -> Self {
+    static func developer(_ content: ResponseStringOrContent) -> Self {
         return .message(.EasyInputMessage(.init(role: .developer, content: content)))
     }
-    static func system(_ content: ResponseStringOrItemContent) -> Self {
+    static func system(_ content: ResponseStringOrContent) -> Self {
         return .message(.EasyInputMessage(.init(role: .system, content: content)))
     }
-    static func user(_ content: ResponseStringOrItemContent) -> Self {
+    static func user(_ content: ResponseStringOrContent) -> Self {
         return .message(.EasyInputMessage(.init(role: .user, content: content)))
     }
-    static func assistant(_ content: ResponseStringOrItemContent) -> Self {
+    static func assistant(_ content: ResponseStringOrContent) -> Self {
         return .message(.EasyInputMessage(.init(role: .assistant, content: content)))
     }
 }
 
 @SingleOrArray
-public enum ResponseInputOrItems {
+public enum ResponseInput {
     case string(String)
     case array([ResponseInputItem])
 }

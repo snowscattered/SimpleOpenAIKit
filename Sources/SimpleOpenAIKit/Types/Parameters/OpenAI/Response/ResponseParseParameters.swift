@@ -12,7 +12,7 @@ import SimpleCodableMacro
 public struct ResponseParseParameters<T: SchemaProtocol> {
     public var model: String
     public var instructions: String?
-    public var input: ResponseInputOrItems?
+    public var input: ResponseInput?
     public var text_format: T.Type?
     public var stream: Bool?
     public var previous_response_id: String?

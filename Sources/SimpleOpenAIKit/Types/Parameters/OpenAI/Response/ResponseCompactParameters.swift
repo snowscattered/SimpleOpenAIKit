@@ -12,7 +12,7 @@ import SimpleCodableMacro
 @PublicInit
 public struct ResponseCompactParameters {
     public var model: String?
-    public var input: ResponseInputOrItems?
+    public var input: ResponseInput?
     public var instructions: String?
     public var previous_response_id: String?
     public var prompt_cache_key: String?
