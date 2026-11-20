@@ -72,6 +72,7 @@ public enum ResponseStatus: String {
 public struct ResponseInputTokensDetails {
     public let cached_tokens: Int
     public var cache_write_tokens: Int = 0  // In OpenAI, is must
+    public let cache_write_tokens_details: [String: Int]?
 }
 @BaseModelWithExtra
 @PublicInit

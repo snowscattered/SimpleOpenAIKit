@@ -142,6 +142,18 @@ public enum ResponseInclude: String {
     case message_output_text_logprobs = "message.output_text.logprobs"
 }
 
+// MARK: - Image
+@CodableLiteral
+public enum ResponseImageContextCompression: String {
+    case auto, enabled, disabled
+}
+
+@BaseModelNoWithExtra
+@PublicInit
+public struct ResponseImage {
+    public var context_compression: ResponseImageContextCompression
+}
+
 // MARK: - Context Management
 
 @BaseModelNoWithExtra

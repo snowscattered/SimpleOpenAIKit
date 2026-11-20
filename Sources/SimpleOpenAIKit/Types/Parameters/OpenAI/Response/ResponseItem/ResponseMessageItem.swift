@@ -71,7 +71,7 @@ public struct ResponseEasyInputMessage {
 @PublicInit
 public struct ResponseMessage {
     public static let type: String = "message"
-    public var role: ResponseMessageRole // No Assistant
+    public var role: ResponseMessageRole  // No Assistant
     public var content: [ResponseContent]
     public var status: ResponseItemStatusLiteral?
 }
@@ -82,7 +82,7 @@ public struct ResponseOutputMessage {
     public static let role: String = "assistant"
     public var id: String
     public var content: [ResponseOutputMessageContent]
-    public var status: ResponseItemStatusLiteral?
+    public var status: ResponseItemStatusLiteral
     public var phase: ResponsePhase?
 }
 // MARK: - MessageItem

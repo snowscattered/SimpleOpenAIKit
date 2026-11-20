@@ -27,6 +27,7 @@ public struct ResponseCreateParameters {
     public var top_p: Double?
     public var store: Bool?
     public var include: [ResponseInclude]?
+    public var image: ResponseImage?
     public var context_management: ResponseContextManagement?
     public var stream_options: ResponseStreamOptions?
     public var text: ResponseTextConfig?
