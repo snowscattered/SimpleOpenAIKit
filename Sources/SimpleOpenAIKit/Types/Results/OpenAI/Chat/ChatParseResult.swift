@@ -25,8 +25,8 @@ public struct ChatParseMessage<T> {
     public let audio: ChatAssistantAudio?
     public let content: ChatStringOrAssistantContent?
     public let function_call: ChatAssistantFunctionCall?
-    public let refusal: String?
     public let tool_calls: [ChatParseFunctionToolCall]?
+    public let refusal: String?
     public let name: String?
     public let reasoning_content: String?
     /// Result Field
@@ -116,8 +116,8 @@ extension ChatParseMessage where T: Decodable {
             audio: message.audio,
             content: message.content,
             function_call: message.function_call,
-            refusal: message.refusal,
             tool_calls: tool_calls,
+            refusal: message.refusal,
             name: message.name,
             reasoning_content: message.reasoning_content,
             annotation: message.annotation,

@@ -190,6 +190,7 @@ private final class ResponseEventSyncReceiver: @unchecked Sendable {
 
 /// One live Responses websocket: send client events, iterate the server's events.
 public class SyncResponseConnection: Sequence, @unchecked Sendable {
+    private let encoder: JSONEncoder
     private let ws: URLSessionWebSocketTask
     private let stream: SyncStream<ResponseStreamResult>
     private var iterator: SyncStream<ResponseStreamResult>.Iterator
@@ -198,12 +199,14 @@ public class SyncResponseConnection: Sequence, @unchecked Sendable {
         self.ws = ws
         self.stream = stream
         self.iterator = stream.makeIterator()
+        self.encoder = JSONEncoder()
+        self.encoder.outputFormatting = .withoutEscapingSlashes
     }
     public func makeIterator() -> SyncStream<ResponseStreamResult>.Iterator {
         return stream.makeIterator()
     }
     public func send(event: ResponseClientEventParameters) throws {
-        try ws.send(.string(String(decoding: JSONEncoder().encode(event), as: UTF8.self))) { _ in }
+        try ws.send(.string(String(decoding: encoder.encode(event), as: UTF8.self))) { _ in }
     }
     public func recv() -> ResponseStreamResult? {
         return self.iterator.next()

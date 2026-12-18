@@ -20,4 +20,8 @@ public struct ResponseAudioContent {
     public static let type: String = "input_audio"
     public var data: String
     public var format: ResponseAudioFormat?
+    
+//    public var audio_url: String?
+//    public var file_id: String?
+//    public var prompt_cache_breakpoint: ResponsePromptCacheBreakpoint?
 }

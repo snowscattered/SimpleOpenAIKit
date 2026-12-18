@@ -13,14 +13,14 @@ import SimpleCodableMacro
 public struct ChatTopLogprob {
     public let token: String
     public let bytes: [Int]?
-    public let logprob: Float
+    public let logprob: Double
 }
 @BaseModelNoWithExtra
 @PublicInit
 public struct ChatTokenLogprob {
     public let token: String
     public let bytes: [Int]?
-    public let logprob: Float
+    public let logprob: Double
     public let top_logprobs: [ChatTopLogprob]
 }
 @BaseModelNoWithExtra
@@ -48,19 +48,23 @@ public struct ChatCompletionTokensDetails {
     public let audio_tokens: Int?
     public let reasoning_tokens: Int?
     public let rejected_prediction_tokens: Int?
+    public let text_tokens: Int?
 }
 @BaseModelWithExtra
 @PublicInit
 public struct ChatPromptTokensDetails {
     public let audio_tokens: Int?
     public let cached_tokens: Int?
+    public let cache_write_tokens: Int?
+    public let image_tokens: Int?
+    public let text_tokens: Int?
 }
 @BaseModelWithExtra
 @PublicInit
 public struct ChatUsage {
-    public let completion_tokens: Int
     public let prompt_tokens: Int
+    public let completion_tokens: Int
     public let total_tokens: Int
-    public let completion_tokens_details: ChatCompletionTokensDetails?
     public let prompt_tokens_details: ChatPromptTokensDetails?
+    public let completion_tokens_details: ChatCompletionTokensDetails?
 }

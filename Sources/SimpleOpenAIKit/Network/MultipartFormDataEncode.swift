@@ -70,7 +70,9 @@ public class MultipartFormDataEncodeContainer {
     }
     /// Attach `value` as one JSON document with an `application/json` content type.
     public func encodeJSON<Value: Encodable>(name: String, value: Value) throws {
-        let data = try JSONEncoder().encode(value)
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = .withoutEscapingSlashes
+        let data = try encoder.encode(value)
         self.parts.append(.init(name: name, part: .content(data, contentType: "application/json")))
     }
     /// Walk `value` and turn each leaf into a field or file part.

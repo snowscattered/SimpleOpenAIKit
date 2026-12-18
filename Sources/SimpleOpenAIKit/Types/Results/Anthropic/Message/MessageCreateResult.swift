@@ -14,6 +14,13 @@ public struct MessageCacheCreation {
     public let ephemeral_1h_input_tokens: Int
     public let ephemeral_5m_input_tokens: Int
 }
+
+@BaseModelNoWithExtra
+@PublicInit
+public struct MessageOutputTokensDetails {
+    public var thinking_tokens: Int?
+}
+
 @BaseModelWithExtra
 @PublicInit
 public struct MessageUsage {
@@ -23,6 +30,7 @@ public struct MessageUsage {
     public let inference_geo: String?
     public let input_tokens: Int
     public let output_tokens: Int
+    public let output_tokens_details: MessageOutputTokensDetails?
     public let server_tool_use: MessageServerToolUsage?
     public let service_tier: String?
 }

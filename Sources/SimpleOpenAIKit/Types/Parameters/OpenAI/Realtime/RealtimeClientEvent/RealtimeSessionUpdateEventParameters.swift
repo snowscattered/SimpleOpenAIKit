@@ -34,7 +34,7 @@ public struct RealtimeServerVad {
     public var interrupt_response: Bool?
     public var prefix_padding_ms: Int?
     public var silence_duration_ms: Int?
-    public var threshold: Float?
+    public var threshold: Double?
 }
 @CodableLiteral
 public enum RealtimeSemanticVadEagerness: String {
@@ -66,7 +66,7 @@ public struct RealtimeInputAudioConfig {
 @PublicInit
 public struct RealtimeOutputAudioConfig {
     public var format: RealtimeAudioFormat?
-    public var speed: Float?
+    public var speed: Double?
     public var voice: String?
 }
 // MARK: Audio Config

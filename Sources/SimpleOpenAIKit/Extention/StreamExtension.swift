@@ -16,6 +16,10 @@ public enum StreamAction<Element: Sendable>: Sendable {
     case yield(Element)
     /// Emit every element of `values`, in order.
     case yieldMore([Element])
+    /// Emit the element, then finish the stream.
+    case yieldAndFinish(Element)
+    /// Emit all elements in `values`, then finish the stream.
+    case yieldMoreAndFinish([Element])
     /// Drop this element and keep iterating.
     case skip
     /// End the stream here.
@@ -30,7 +34,7 @@ public extension AsyncSequence {
         _ transform: @escaping @Sendable (Element) async -> StreamAction<T>
     ) -> AsyncStream<T> where Self: Sendable, T: Sendable {
         AsyncStream<T> { continuation in
-            let task = Task.detached {
+            let task = Task { @concurrent in
                 do {
                     for try await value in self {
                         if Task.isCancelled { break }
@@ -40,8 +44,18 @@ public extension AsyncSequence {
                             for transformed in transformeds {
                                 continuation.yield(transformed)
                             }
+                        case .yieldAndFinish(let transformed):
+                            continuation.yield(transformed)
+                            continuation.finish()
+                            return
+                        case .yieldMoreAndFinish(let transformeds):
+                            for transformed in transformeds {
+                                continuation.yield(transformed)
+                            }
+                            continuation.finish()
+                            return
                         case .skip: continue
-                        case .finish: break
+                        case .finish: continuation.finish(); return
                         }
                     }
                 } catch { }
@@ -55,7 +69,7 @@ public extension AsyncSequence {
         _ transform: @escaping @Sendable (Element) async throws -> StreamAction<T>
     ) -> AsyncThrowingStream<T, any Error> where Self: Sendable, T: Sendable {
         AsyncThrowingStream<T, any Error> { continuation in
-            let task = Task.detached {
+            let task = Task { @concurrent in
                 do {
                     for try await value in self {
                         if Task.isCancelled { break }
@@ -65,8 +79,18 @@ public extension AsyncSequence {
                             for transformed in transformeds {
                                 continuation.yield(transformed)
                             }
+                        case .yieldAndFinish(let transformed):
+                            continuation.yield(transformed)
+                            continuation.finish()
+                            return
+                        case .yieldMoreAndFinish(let transformeds):
+                            for transformed in transformeds {
+                                continuation.yield(transformed)
+                            }
+                            continuation.finish()
+                            return
                         case .skip: continue
-                        case .finish: break
+                        case .finish: continuation.finish(); return
                         }
                     }
                     continuation.finish()
@@ -90,7 +114,7 @@ public extension SyncSequence {
         _ transform: @escaping @Sendable (Element) -> StreamAction<T>
     ) -> SyncStream<T> where Self: Sendable, T: Sendable {
         SyncStream<T> { continuation in
-            let task = Task.detached(priority: Task.currentPriority) {
+            let task = Task { @concurrent in
                 var iterator = self.makeIterator()
                 do {
                     while let value = try iterator.next() {
@@ -101,8 +125,18 @@ public extension SyncSequence {
                                 for transformed in transformeds {
                                     continuation.yield(transformed)
                                 }
+                            case .yieldAndFinish(let transformed):
+                                continuation.yield(transformed)
+                                continuation.finish()
+                                return
+                            case .yieldMoreAndFinish(let transformeds):
+                                for transformed in transformeds {
+                                    continuation.yield(transformed)
+                                }
+                                continuation.finish()
+                                return
                             case .skip: continue
-                            case .finish: break
+                        case .finish: continuation.finish(); return
                         }
                     }
                     continuation.finish()
@@ -119,7 +153,7 @@ public extension SyncSequence {
         _ transform: @escaping @Sendable (Element) throws -> StreamAction<T>
     ) -> SyncThrowingStream<T, any Error> where Self: Sendable, T: Sendable {
         SyncThrowingStream<T, any Error> { continuation in
-            let task = Task.detached(priority: Task.currentPriority) {
+            let task = Task { @concurrent in
                 var iterator = self.makeIterator()
                 do {
                     while let value = try iterator.next() {
@@ -130,8 +164,18 @@ public extension SyncSequence {
                                 for transformed in transformeds {
                                     continuation.yield(transformed)
                                 }
+                            case .yieldAndFinish(let transformed):
+                                continuation.yield(transformed)
+                                continuation.finish()
+                                return
+                            case .yieldMoreAndFinish(let transformeds):
+                                for transformed in transformeds {
+                                    continuation.yield(transformed)
+                                }
+                                continuation.finish()
+                                return
                             case .skip: continue
-                            case .finish: break
+                        case .finish: continuation.finish(); return
                         }
                     }
                     continuation.finish()

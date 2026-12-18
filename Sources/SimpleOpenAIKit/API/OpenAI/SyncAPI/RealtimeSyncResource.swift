@@ -135,6 +135,7 @@ public class SyncRealtimeOutputAudioBufferResource: SyncRealtimeResource {
 
 /// One live realtime websocket: send events, read server events, reach the sub-resources.
 public class SyncRealtimeConnection: Sequence, @unchecked Sendable {
+    private let encoder: JSONEncoder
     private let ws: URLSessionWebSocketTask
     private let stream: SyncStream<RealtimeEventResult>
     private var iterator: SyncStream<RealtimeEventResult>.Iterator
@@ -149,6 +150,8 @@ public class SyncRealtimeConnection: Sequence, @unchecked Sendable {
         self.ws = ws
         self.stream = stream
         self.iterator = stream.makeIterator()
+        self.encoder = JSONEncoder()
+        self.encoder.outputFormatting = .withoutEscapingSlashes
     }
     /// Iterate server events until the socket closes.
     public func makeIterator() -> SyncStream<RealtimeEventResult>.Iterator {
@@ -156,7 +159,7 @@ public class SyncRealtimeConnection: Sequence, @unchecked Sendable {
     }
     /// Encode `event` as JSON text and queue it on the socket.
     public func send(event: RealtimeEventParameters) throws {
-        try ws.send(.string(String(decoding: JSONEncoder().encode(event), as: UTF8.self))) { _ in }
+        try ws.send(.string(String(decoding: encoder.encode(event), as: UTF8.self))) { _ in }
     }
 
     /// Take the next server event, or `nil` once the stream has ended.

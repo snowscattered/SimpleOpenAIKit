@@ -35,7 +35,9 @@ struct TypeSafeAsyncTests {
             state: ["photo", .image(image)],
             questions: ["damaged": .noul(instructions: "Is the cup damaged?")]
         )
-        let body = try JSONEncoder().encode(parameters)
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = .withoutEscapingSlashes
+        let body = try encoder.encode(parameters)
         print(String(data: body, encoding: .utf8) as Any)
     }
 
