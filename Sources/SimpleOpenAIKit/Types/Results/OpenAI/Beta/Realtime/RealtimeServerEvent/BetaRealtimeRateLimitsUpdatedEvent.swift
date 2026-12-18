@@ -19,7 +19,7 @@ public struct BetaRealtimeRateLimit {
     public let limit: Int?
     public let name: BetaRealtimeRateLimitName?
     public let remaining: Int?
-    public let reset_seconds: Float?
+    public let reset_seconds: Double?
 }
 
 @BaseModelNoWithExtra

@@ -136,6 +136,7 @@ public class AsyncRealtimeOutputAudioBufferResource: AsyncRealtimeResource {
 
 /// One live realtime websocket: send events, read server events, reach the sub-resources.
 public class AsyncRealtimeConnection: AsyncSequence, @unchecked Sendable {
+    private let encoder: JSONEncoder
     private let ws: URLSessionWebSocketTask
     private let stream: AsyncStream<RealtimeEventResult>
     private var iterator: AsyncStream<RealtimeEventResult>.AsyncIterator
@@ -150,6 +151,8 @@ public class AsyncRealtimeConnection: AsyncSequence, @unchecked Sendable {
         self.ws = ws
         self.stream = stream
         self.iterator = stream.makeAsyncIterator()
+        self.encoder = JSONEncoder()
+        self.encoder.outputFormatting = .withoutEscapingSlashes
     }
     /// Iterate server events until the socket closes.
     public func makeAsyncIterator() -> AsyncStream<RealtimeEventResult>.AsyncIterator {
@@ -157,7 +160,7 @@ public class AsyncRealtimeConnection: AsyncSequence, @unchecked Sendable {
     }
     /// Encode `event` as JSON text and queue it on the socket.
     public func send(event: RealtimeEventParameters) async throws {
-        try await ws.send(.string(String(decoding: JSONEncoder().encode(event), as: UTF8.self)))
+        try await ws.send(.string(String(decoding: encoder.encode(event), as: UTF8.self)))
     }
     /// Await the next server event, or `nil` once the stream has ended.
     public func recv() async -> RealtimeEventResult? {

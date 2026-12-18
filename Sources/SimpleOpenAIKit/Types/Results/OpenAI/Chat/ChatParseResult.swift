@@ -25,8 +25,8 @@ public struct ChatParseMessage<T> {
     public let audio: ChatAssistantAudio?
     public let content: ChatStringOrAssistantContent?
     public let function_call: ChatAssistantFunctionCall?
-    public let refusal: String?
     public let tool_calls: [ChatParseFunctionToolCall]?
+    public let refusal: String?
     public let name: String?
     public let reasoning_content: String?
     /// Result Field

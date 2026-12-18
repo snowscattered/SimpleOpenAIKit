@@ -72,13 +72,15 @@ public extension SessionProtocol {
         method: HTTPMethod,
         hasFile: Bool = false,
     ) throws -> URLRequest {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = .withoutEscapingSlashes
         guard var components = URLComponents(url: url, resolvingAgainstBaseURL: false) else {
             throw URLError(.badURL)
         }
         // Query - start with client.query as defaults
         var query = clientOption.query
         if method == .get {
-            let payloadMap = try? JSONDecoder().decode(Query.self, from: try JSONEncoder().encode(payload))
+            let payloadMap = try? JSONDecoder().decode(Query.self, from: try encoder.encode(payload))
             if let map = payloadMap {
                 query = query | map
             }
@@ -106,15 +108,15 @@ public extension SessionProtocol {
                 request.httpBodyStream = encoder.serialize
                 request.allHTTPHeaderFields?["Content-Type"] = "multipart/form-data; boundary=\(encoder.boundary)"
             } else {
-                var payloadMap = (try? JSONDecoder().decode(Body.self, from: try JSONEncoder().encode(payload))) ?? [:]
+                var payloadMap = (try? JSONDecoder().decode(Body.self, from: try encoder.encode(payload))) ?? [:]
                 if let extraBody = requestOptions?.extra_body, !extraBody.isEmpty {
                     payloadMap = payloadMap | extraBody
                 }
-                request.httpBody = try JSONEncoder().encode(payloadMap)
+                request.httpBody = try encoder.encode(payloadMap)
             }
         } else {
             if let extraBody = requestOptions?.extra_body, !extraBody.isEmpty {
-                request.httpBody = try JSONEncoder().encode(extraBody)
+                request.httpBody = try encoder.encode(extraBody)
             }
         }
         // Other

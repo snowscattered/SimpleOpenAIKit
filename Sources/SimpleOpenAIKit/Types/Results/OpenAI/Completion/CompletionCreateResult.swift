@@ -13,9 +13,9 @@ import SimpleCodableMacro
 @PublicInit
 public struct CompletionChoiceLogprobs {
     public let text_offset: [Int]?
-    public let token_logprobs: [Float]?
+    public let token_logprobs: [Double]?
     public let tokens: [String]?
-    public let top_logprobs: [[String: Float]]?
+    public let top_logprobs: [[String: Double]]?
 }
 @CodableLiteral
 public enum CompletionChoiceFinishReason: String {

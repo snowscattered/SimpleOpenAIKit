@@ -70,7 +70,7 @@ public struct BetaRealtimeTurnDetection {
     public var create_response: Bool?
     public var eagerness: BetaRealtimeTurnDetectionEagerness?
     public var interrupt_response: Bool?
-    public var threshold: Float?
+    public var threshold: Double?
     public var prefix_padding_ms: Int?
     public var silence_duration_ms: Int?
 }

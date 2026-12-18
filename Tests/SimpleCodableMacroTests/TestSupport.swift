@@ -7,7 +7,9 @@ enum TestJSON {
     }
 
     static func string(from value: some Encodable) throws -> String {
-        String(decoding: try JSONEncoder().encode(value), as: UTF8.self)
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = .withoutEscapingSlashes
+        return String(decoding: try encoder.encode(value), as: UTF8.self)
     }
 
     static func object(from value: some Encodable) throws -> [String: BaseType] {

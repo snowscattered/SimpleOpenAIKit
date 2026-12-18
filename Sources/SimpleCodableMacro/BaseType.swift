@@ -11,7 +11,7 @@ import Foundation
 ///
 /// Tool schemas and the `extra` passthrough fields are built from this, so unknown keys survive a
 /// decode and re-encode round trip.
-public indirect enum BaseType: Codable & Sendable & Hashable {
+public enum BaseType: Codable & Sendable & Hashable {
     case null
     case bool(Bool)
     case int(Int)
@@ -63,14 +63,18 @@ extension BaseType: ExpressibleByBooleanLiteral,
         self = .dict(dict)
     }
     public init(_ object: some Codable & Sendable) throws {
-        let data = try JSONEncoder().encode(object)
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = .withoutEscapingSlashes
+        let data = try encoder.encode(object)
         self = .dict(try JSONDecoder().decode([String: BaseType].self, from: data))
     }
 }
 /// Turn any Codable value into a dictionary of JSON values.
 public extension Dictionary where Key == String, Value == BaseType {
     init(_ object: some Codable & Sendable) throws {
-        let data = try JSONEncoder().encode(object)
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = .withoutEscapingSlashes
+        let data = try encoder.encode(object)
         self = try JSONDecoder().decode([String: BaseType].self, from: data)
     }
 }
@@ -112,11 +116,13 @@ public extension BaseModel {
     mutating func beforeEncode() throws { }
     
     /// Encode to a sorted, pretty-printed JSON string.
-    func json() throws -> String {
-        let encoder = JSONEncoder()
-        encoder.outputFormatting = [.sortedKeys, .prettyPrinted]
-        let data = try encoder.encode(self)
-        return String(decoding: data, as: UTF8.self)
+    var JSONString: String {
+        get throws {
+            let encoder = JSONEncoder()
+            encoder.outputFormatting = [.sortedKeys, .prettyPrinted, .withoutEscapingSlashes]
+            let data = try encoder.encode(self)
+            return String(decoding: data, as: UTF8.self)
+        }
     }
 }
 // MARK: - BaseModelExtra

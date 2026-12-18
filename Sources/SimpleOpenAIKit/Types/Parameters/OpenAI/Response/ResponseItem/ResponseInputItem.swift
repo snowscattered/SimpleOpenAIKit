@@ -15,6 +15,11 @@ public enum ResponseInputItem {
     case message(ResponseMessageItem)
     case reasoning(ResponseReasoningItem)
     
+    case video_metadata_call(ResponseVideoMetadataCall)
+    case video_metadata_call_ouput(ResponseVideoMetadataCallOutput)
+    case video_read_call(ResponseVideoReadCall)
+    case video_read_call_output(ResponseVideoReadCallOutput)
+    
     case function_call(ResponseFunctionToolCallItem)
     case function_call_output(ResponseFunctionToolCallOutputItem)
     case custom_tool_call(ResponseCustomToolCallItem)

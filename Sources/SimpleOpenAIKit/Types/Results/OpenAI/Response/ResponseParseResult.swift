@@ -12,7 +12,7 @@ public struct ResponseParseOutputMessage<T> {
     public static var role: String { "assistant" }
     public let id: String
     public let content: [ResponseOutputMessageContent]
-    public let status: ResponseItemStatusLiteral?
+    public let status: ResponseItemStatusLiteral
     public let phase: ResponsePhase?
     /// Result Field
     public let parsed: T?
@@ -21,6 +21,12 @@ public struct ResponseParseOutputMessage<T> {
 public enum ResponseParseOutputItem<T> {
     case message(ResponseParseOutputMessage<T>)
     case reasoning(ResponseReasoningItem)
+    
+    case video_metadata_call(ResponseVideoMetadataCall)
+    case video_metadata_call_ouput(ResponseVideoMetadataCallOutput)
+    case video_read_call(ResponseVideoReadCall)
+    case video_read_call_output(ResponseVideoReadCallOutput)
+    
     case function_call(ResponseFunctionToolCallItem)
     case function_call_output(ResponseFunctionToolCallOutputItem)
     case custom_tool_call(ResponseCustomToolCallItem)
@@ -32,14 +38,20 @@ public enum ResponseParseOutputItem<T> {
 extension ResponseParseOutputItem {
     public func toInputItem() -> ResponseInputItem {
         switch self {
-        case .message(let item):                 return .message(.OutputMessage(item.outputMessage))
-        case .reasoning(let item):               return .reasoning(item)
-        case .function_call(let item):           return .function_call(item)
-        case .function_call_output(let item):    return .function_call_output(item)
-        case .custom_tool_call(let item):        return .custom_tool_call(item)
-        case .custom_tool_call_output(let item): return .custom_tool_call_output(item)
-        case .web_search(let item):              return .web_search(item)
-        case .unkowned(let item):                return .unkowned(item)
+        case .message(let item):                   return .message(.OutputMessage(item.outputMessage))
+        case .reasoning(let item):                 return .reasoning(item)
+            
+        case .video_metadata_call(let item):       return .video_metadata_call(item)
+        case .video_metadata_call_ouput(let item): return .video_metadata_call_ouput(item)
+        case .video_read_call(let item):           return .video_read_call(item)
+        case .video_read_call_output(let item):    return .video_read_call_output(item)
+            
+        case .function_call(let item):             return .function_call(item)
+        case .function_call_output(let item):      return .function_call_output(item)
+        case .custom_tool_call(let item):          return .custom_tool_call(item)
+        case .custom_tool_call_output(let item):   return .custom_tool_call_output(item)
+        case .web_search(let item):                return .web_search(item)
+        case .unkowned(let item):                  return .unkowned(item)
         }
     }
 }
@@ -47,7 +59,7 @@ extension ResponseParseOutputItem {
 public struct ResponseParseResult<T> {
     public static var object: String { "response" }
     public let id: String
-    public let created_at: Float
+    public let created_at: Double
     public let error: ResponseError?
     public let incomplete_details: ResponseIncompleteDetails?
     public let instructions: String?
@@ -55,12 +67,12 @@ public struct ResponseParseResult<T> {
     public let model: String
     public let output: [ResponseParseOutputItem<T>]
     public let parallel_tool_calls: Bool
-    public let temperature: Float?
+    public let temperature: Double?
     public let tool_choice: ResponseToolChoice
     public let tools: [ResponseTool]
-    public let top_p: Float?
+    public let top_p: Double?
     public let background: Bool?
-    public let completed_at: Float?
+    public let completed_at: Double?
     public let conversation: ResponseResultConversation?
     public let max_output_tokens: Int?
     public let max_tool_calls: Int?
@@ -130,22 +142,20 @@ extension ResponseParseOutputMessage where T: Decodable {
 extension ResponseParseOutputItem where T: Decodable {
     init(_ item: ResponseOutputItem) throws {
         switch item {
-        case .message(let message):
-            self = .message(try ResponseParseOutputMessage(message))
-        case .reasoning(let reasoning):
-            self = .reasoning(reasoning)
-        case .function_call(let functionCall):
-            self = .function_call(functionCall)
-        case .function_call_output(let functionCallOutput):
-            self = .function_call_output(functionCallOutput)
-        case .custom_tool_call(let customToolCall):
-            self = .custom_tool_call(customToolCall)
-        case .custom_tool_call_output(let customToolCallOutput):
-            self = .custom_tool_call_output(customToolCallOutput)
-        case .web_search(let webSearch):
-            self = .web_search(webSearch)
-        case .unkowned(let item):
-            self = .unkowned(item)
+        case .message(let message):                                   self = .message(try ResponseParseOutputMessage(message))
+        case .reasoning(let reasoning):                               self = .reasoning(reasoning)
+            
+        case .video_metadata_call(let videoMetadataCall):             self = .video_metadata_call(videoMetadataCall)
+        case .video_metadata_call_ouput(let videoMetadataCallOutput): self = .video_metadata_call_ouput(videoMetadataCallOutput)
+        case .video_read_call(let videoReadCall):                     self = .video_read_call(videoReadCall)
+        case .video_read_call_output(let videoReadCallOutput):        self = .video_read_call_output(videoReadCallOutput)
+            
+        case .function_call(let functionCall):                        self = .function_call(functionCall)
+        case .function_call_output(let functionCallOutput):           self = .function_call_output(functionCallOutput)
+        case .custom_tool_call(let customToolCall):                   self = .custom_tool_call(customToolCall)
+        case .custom_tool_call_output(let customToolCallOutput):      self = .custom_tool_call_output(customToolCallOutput)
+        case .web_search(let webSearch):                              self = .web_search(webSearch)
+        case .unkowned(let item):                                     self = .unkowned(item)
         }
     }
 }
