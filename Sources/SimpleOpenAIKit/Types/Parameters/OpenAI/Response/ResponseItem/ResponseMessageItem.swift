@@ -13,14 +13,14 @@ import SimpleCodableMacro
 public struct ResponseTopLogprob {
     public var token: String
     public var bytes: [Int]
-    public var logprob: Float
+    public var logprob: Double
 }
 @BaseModelNoWithExtra
 @PublicInit
 public struct ResponseLogprob {
     public var token: String
     public var bytes: [Int]
-    public var logprob: Float
+    public var logprob: Double
     public var top_logprobs: [ResponseTopLogprob]
 }
 @BaseModelNoWithExtra
@@ -43,15 +43,6 @@ public enum ResponsePhase: String {
     case commentary
     case final_answer
 }
-// MARK: - EasyInputMessage
-public typealias ResponseMessageInputContent = ResponseContent
-
-@SingleOrArray
-public enum ResponseMessageInputItemContent {
-    case string(String)
-    case array([ResponseMessageInputContent])
-}
-
 @CodableLiteral
 public enum ResponseEasyInputMessageRoleLiteral: String {
     case user, assistant, system, developer
@@ -73,15 +64,15 @@ public enum ResponseOutputMessageContent {
 public struct ResponseEasyInputMessage {
     public static let type: String = "message"
     public var role: ResponseEasyInputMessageRoleLiteral
-    public var content: ResponseMessageInputItemContent
+    public var content: ResponseStringOrContent
     public var phase: ResponsePhase?
 }
 @BaseModelNoWithExtra
 @PublicInit
 public struct ResponseMessage {
     public static let type: String = "message"
-    public var role: ResponseMessageRole // No Assistant
-    public var content: [ResponseMessageInputContent]
+    public var role: ResponseMessageRole  // No Assistant
+    public var content: [ResponseContent]
     public var status: ResponseItemStatusLiteral?
 }
 @BaseModelNoWithExtra
@@ -91,7 +82,7 @@ public struct ResponseOutputMessage {
     public static let role: String = "assistant"
     public var id: String
     public var content: [ResponseOutputMessageContent]
-    public var status: ResponseItemStatusLiteral?
+    public var status: ResponseItemStatusLiteral
     public var phase: ResponsePhase?
 }
 // MARK: - MessageItem

@@ -12,9 +12,9 @@ import SimpleCodableMacro
 public struct AudioTranscriptionTextSegmentEvent {
     public static let type: String = "transcript.text.segment"
     public let id: String
-    public let end: Float
+    public let end: Double
     public let speaker: String
-    public let start: Float
+    public let start: Double
     public let text: String
 }
 @BaseModelNoWithExtra

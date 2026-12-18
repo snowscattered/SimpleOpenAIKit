@@ -21,16 +21,16 @@ public struct AudioTranscription {
 public struct AudioTranscriptionDiarizedSegment {
     public static let type: String = "transcript.text.segment"
     public let id: String
-    public let end: Float
+    public let end: Double
     public let speaker: String
-    public let start: Float
+    public let start: Double
     public let text: String
 }
 @BaseModelNoWithExtra
 @PublicInit
 public struct AudioTranscriptionDiarized {
     public static let task: String = "transcribe"
-    public let duration: Float
+    public let duration: Double
     public let segments: [AudioTranscriptionDiarizedSegment]
     public let text: String
     public let usage: AudioTranscriptionUsage?
@@ -40,27 +40,27 @@ public struct AudioTranscriptionDiarized {
 @PublicInit
 public struct AudioTranscriptionSegment {
     public let id: Int
-    public let avg_logprob: Float
-    public let compression_ratio: Float
-    public let end: Float
-    public let no_speech_prob: Float
+    public let avg_logprob: Double
+    public let compression_ratio: Double
+    public let end: Double
+    public let no_speech_prob: Double
     public let seek: Int
-    public let start: Float
-    public let temperature: Float
+    public let start: Double
+    public let temperature: Double
     public let text: String
     public let tokens: [Int]
 }
 @BaseModelNoWithExtra
 @PublicInit
 public struct AudioTranscriptionWord {
-    public let end: Float
-    public let start: Float
+    public let end: Double
+    public let start: Double
     public let word: String
 }
 @BaseModelNoWithExtra
 @PublicInit
 public struct AudioTranscriptionVerbose {
-    public let duration: Float
+    public let duration: Double
     public let language: String
     public let text: String
     public let segments: [AudioTranscriptionSegment]?

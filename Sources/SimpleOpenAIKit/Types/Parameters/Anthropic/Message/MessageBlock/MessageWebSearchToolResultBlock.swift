@@ -41,8 +41,12 @@ public enum WebSearchResultContent {
 @PublicInit
 public struct MessageWebSearchToolResultBlock {
     public static let type: String = "web_search_tool_result"
-    public var content: WebSearchResultContent
     public var tool_use_id: String
+    public var content: WebSearchResultContent
     public var cache_control: MessageCacheControlEphemeral?
     public var caller: MessageCaller?
+    
+    // Extension By Deepseek
+    public var kind: String?
+    public var signature: String?
 }

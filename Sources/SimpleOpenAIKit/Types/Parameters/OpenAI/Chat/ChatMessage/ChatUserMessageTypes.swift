@@ -8,19 +8,10 @@
 import Foundation
 import SimpleCodableMacro
 
-@SingleOrArray
-public enum ChatStringOrContentPart {
-    case string(String)
-    case array([ChatContentPart])
-}
-
 @BaseModelNoWithExtra
 @PublicInit
 public struct ChatUserMessage {
     public static let role: String = "user"
-    public var content: ChatStringOrContentPart
+    public var content: ChatStringOrContent
     public var name: String?
-}
-extension ChatUserMessage: ExpressibleByStringLiteral {
-    public init(stringLiteral value: String) { self = .init(content: .string(value)) }
 }

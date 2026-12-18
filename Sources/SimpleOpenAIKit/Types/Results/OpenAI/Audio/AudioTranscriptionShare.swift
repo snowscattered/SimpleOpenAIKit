@@ -13,7 +13,7 @@ import SimpleCodableMacro
 public struct AudioTranscriptionLogprob {
     public let token: String?
     public let bytes: [Int]?
-    public let logprob: Float?
+    public let logprob: Double?
 }
 
 // AudioTranscriptionCreateResult.Usage
@@ -36,7 +36,7 @@ public struct AudioTranscriptionUsageTokens {
 @PublicInit
 public struct AudioTranscriptionUsageDuration {
     public static let type: String = "duration"
-    public let seconds: Float
+    public let seconds: Double
 }
 @CodableByConstant(nilCase: "tokens", still: true)
 public enum AudioTranscriptionUsage {

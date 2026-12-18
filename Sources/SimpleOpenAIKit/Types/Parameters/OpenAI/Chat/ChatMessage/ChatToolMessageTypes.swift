@@ -13,5 +13,5 @@ import SimpleCodableMacro
 public struct ChatToolMessage {
     public static let role: String = "tool"
     public var tool_call_id: String
-    public var content: ChatStringOrContentPartText
+    public var content: ChatStringOrTextContent
 }

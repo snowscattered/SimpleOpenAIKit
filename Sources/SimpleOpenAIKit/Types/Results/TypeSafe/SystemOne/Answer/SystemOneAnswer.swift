@@ -8,15 +8,8 @@
 import Foundation
 import SimpleCodableMacro
 
-// MARK: - Unknown Answer
-@BaseModelWithExtra
-@PublicInit
-public struct SystemOneUnknownAnswer {
-    public var type: String
-}
-
+public typealias SystemOneUnknownAnswer = ExtensionTypeParameters
 // MARK: - Answer Union
-
 @CodableByConstant(defaultCase: "unknown")
 @nonexhaustive
 public enum SystemOneAnswer {

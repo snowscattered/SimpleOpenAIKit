@@ -537,6 +537,7 @@ func openAIAsyncFiles() async throws {
     let files = try await openAIAsyncClient.files.list(
         parameters: .init(limit: 5)
     )
+    print(files.data)
     for try await file in files {
         print(file)
     }
@@ -652,6 +653,7 @@ func anthropicFiles() async throws {
     let files = try await anthropic.files.list(
         parameters: .init(limit: 20)
     )
+    print(files.data)
     for try await item in files {
         print(item)
     }

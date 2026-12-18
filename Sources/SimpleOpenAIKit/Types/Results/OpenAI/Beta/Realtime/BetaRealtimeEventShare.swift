@@ -111,7 +111,7 @@ public struct BetaRealtimeResponseResult {
     public let output_audio_format: BetaRealtimeOutputAudioFormat?
     public let status: BetaRealtimeResponseStatus?
     public let status_details: BetaRealtimeResponseStatusDetails?
-    public let temperature: Float?
+    public let temperature: Double?
     public let usage: BetaRealtimeUsage?
     public let voice: String?
 }

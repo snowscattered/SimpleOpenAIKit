@@ -12,6 +12,6 @@ import SimpleCodableMacro
 @PublicInit
 public struct ChatDeveloperMessage {
     public static let role: String = "developer"
-    public var content: ChatStringOrContentPartText
+    public var content: ChatStringOrTextContent
     public var name: String?
 }

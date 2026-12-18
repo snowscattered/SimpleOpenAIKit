@@ -12,9 +12,6 @@ import SimpleCodableMacro
 @PublicInit
 public struct ChatSystemMessage {
     public static let role: String = "system"
-    public var content: ChatStringOrContentPartText
+    public var content: ChatStringOrTextContent
     public var name: String?
-}
-extension ChatSystemMessage: ExpressibleByStringLiteral {
-    public init(stringLiteral value: String) { self = .init(content: .string(value)) }
 }

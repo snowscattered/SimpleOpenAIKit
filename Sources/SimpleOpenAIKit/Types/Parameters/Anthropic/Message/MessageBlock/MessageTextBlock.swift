@@ -16,3 +16,9 @@ public struct MessageTextBlock {
     public var cache_control: MessageCacheControlEphemeral?
     public var citations: [MessageCitation]?
 }
+
+@SingleOrArray
+public enum MessageStringOrTextContent {
+    case string(String)
+    case array([MessageTextBlock])
+}

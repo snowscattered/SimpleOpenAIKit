@@ -42,8 +42,12 @@ public enum WebFetchResultContent {
 @PublicInit
 public struct MessageWebFetchToolResultBlock {
     public static let type: String = "web_fetch_tool_result"
-    public var content: WebFetchResultContent
     public var tool_use_id: String
+    public var content: WebFetchResultContent
     public var cache_control: MessageCacheControlEphemeral?
     public var caller: MessageCaller?
+    
+    // Extension By Deepseek
+    public var kind: String?
+    public var signature: String?
 }

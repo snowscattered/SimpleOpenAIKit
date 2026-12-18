@@ -8,16 +8,6 @@
 import Foundation
 import SimpleCodableMacro
 
-@CodableLiteral
-public enum ResponsePromptCacheBreakpointModel: String {
-    case explicit
-}
-@BaseModelNoWithExtra
-@PublicInit
-public struct ResponsePromptCacheBreakpoint {
-    public var model: ResponsePromptCacheBreakpointModel
-}
-
 @CodableByConstant
 @nonexhaustive
 public enum ResponseContent {
@@ -49,4 +39,10 @@ public extension ResponseContent {
     static func audio(_ data: String, format: ResponseAudioFormat? = nil) -> Self {
         .input_audio(.init(data: data, format: format))
     }
+}
+
+@SingleOrArray
+public enum ResponseStringOrContent {
+    case string(String)
+    case array([ResponseContent])
 }

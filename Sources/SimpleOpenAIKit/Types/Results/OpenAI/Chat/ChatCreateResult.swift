@@ -21,11 +21,11 @@ public struct ChatCreateChoice {
 @BaseModelNoWithExtra
 @PublicInit
 public struct ChatCreateResult {
+    public static let object: String = "chat.completion"
     public let id: String
-    public let choices: [ChatCreateChoice]
     public let created: Int
     public let model: String
-    public static let object: String = "chat.completion"
+    public let choices: [ChatCreateChoice]
     public let service_tier: ChatServiceTier?
     public let system_fingerprint: String?
     public let usage: ChatUsage?

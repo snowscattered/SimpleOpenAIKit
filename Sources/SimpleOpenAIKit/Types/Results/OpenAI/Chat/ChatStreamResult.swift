@@ -20,14 +20,14 @@ public enum ChatStreamChoiceRole: String {
 @BaseModelNoWithExtra
 @PublicInit
 public struct ChatFunctionCallDelta {
-    public let arguments: String?
     public let name: String?
+    public let arguments: String?
 }
 @BaseModelNoWithExtra
 @PublicInit
 public struct ChatToolCallFunctionDelta {
-    public let arguments: String?
     public let name: String?
+    public let arguments: String?
 }
 @BaseModelNoWithExtra
 @PublicInit

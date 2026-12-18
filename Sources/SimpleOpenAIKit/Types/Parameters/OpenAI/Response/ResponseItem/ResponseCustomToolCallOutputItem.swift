@@ -8,22 +8,14 @@
 import Foundation
 import SimpleCodableMacro
 
-public typealias ResponseCustomToolCallOutputContent = ResponseContent
-
-@SingleOrArray
-public enum ResponseCustomToolCallOutput {
-    case string(String)
-    case array([ResponseCustomToolCallOutputContent])
-}
-
 @BaseModelNoWithExtra
 @PublicInit
 public struct ResponseCustomToolCallOutputItem {
     public static let type: String = "custom_tool_call_output"
+    public var created_by: String?
     public var id: String?
     public var call_id: String
-    public var output: ResponseCustomToolCallOutput
-    public var created_at: String?
+    public var output: ResponseStringOrContent
     public var caller: ResponseCustomCaller?
     public var status: ResponseItemStatusLiteral?
 }

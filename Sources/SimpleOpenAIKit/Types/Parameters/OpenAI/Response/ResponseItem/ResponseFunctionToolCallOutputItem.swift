@@ -8,14 +8,6 @@
 import Foundation
 import SimpleCodableMacro
 
-public typealias ResponseFunctionToolCallOutputContent = ResponseContent
-
-@SingleOrArray
-public enum ResponseFunctionToolCallOutput {
-    case string(String)
-    case array([ResponseFunctionToolCallOutputContent])
-}
-
 @BaseModelNoWithExtra
 @PublicInit
 public struct ResponseFunctionToolCallOutputItem {
@@ -24,7 +16,7 @@ public struct ResponseFunctionToolCallOutputItem {
     public var call_id: String?
     public var namespace: String?
     public var name: String?
-    public var output: ResponseFunctionToolCallOutput
+    public var output: ResponseStringOrContent
     public var caller: ResponseFunctionToolCaller?
     public var status: ResponseItemStatusLiteral?
 }

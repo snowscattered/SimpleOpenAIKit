@@ -7,12 +7,7 @@
 import Foundation
 import SimpleCodableMacro
 
-@BaseModelWithExtra
-@PublicInit
-public struct UnknownEvent {
-    public var type: String
-}
-
+public typealias UnknownEvent = ExtensionTypeParameters
 // ResponseStreamResult
 @CodableByConstant(defaultCase: "unkowned")
 @nonexhaustive

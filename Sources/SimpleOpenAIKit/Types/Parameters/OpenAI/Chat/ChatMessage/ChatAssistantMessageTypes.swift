@@ -19,14 +19,14 @@ public struct ChatAssistantAudio {
 }
 
 @CodableByConstant
-public enum ChatContentAssistentPart {
-    case text(ChatContentPartText)
-    case refusal(ChatContentPartRefusal)
+public enum ChatAssistantContent {
+    case text(ChatTextContent)
+    case refusal(ChatRefusalContent)
 }
 @SingleOrArray
-public enum ChatStringOrContentAssistentPart {
+public enum ChatStringOrAssistantContent {
     case string(String)
-    case array([ChatContentAssistentPart])
+    case array([ChatAssistantContent])
 }
 
 @BaseModelNoWithExtra
@@ -87,12 +87,13 @@ public struct ChatAnnotation {
     public var url_citation: ChatAnnotationURLCitation
 }
 
-@BaseModelNoWithExtra
+// This is special because its results cannot be exhaustively enumerated outside the OpenAI library.
+@BaseModelWithExtra
 @PublicInit
 public struct ChatAssistantMessage {
     public static let role: String = "assistant"
     public var audio: ChatAssistantAudio?
-    public var content: ChatStringOrContentAssistentPart?
+    public var content: ChatStringOrAssistantContent?
     public var function_call: ChatAssistantFunctionCall?
     public var tool_calls: [ChatToolCall]?
     public var refusal: String?
@@ -100,7 +101,4 @@ public struct ChatAssistantMessage {
     public var reasoning_content: String?
     /// Result Field
     public let annotation: [ChatAnnotation]?
-}
-extension ChatAssistantMessage: ExpressibleByStringLiteral {
-    public init(stringLiteral value: String) { self = .init(content: .string(value)) }
 }

@@ -47,10 +47,15 @@ fileprivate enum DecodingKeyPlan {
 
     var source: String {
         switch self {
-        case .single(let key):
-            return "forKey: .\(key)"
-        case .aliases(let keys):
-            return "aliasCases: [\(keys.map { ".\($0)" }.joined(separator: ", "))]"
+        case .single(let key):   return ".\(key)"
+        case .aliases(let keys): return "[\(keys.map { ".\($0)" }.joined(separator: ", "))]"
+        }
+    }
+    
+    var containsSource: String {
+        switch self {
+        case .single(let key): return ".\(key)"
+        case .aliases: return source
         }
     }
 }
@@ -248,28 +253,15 @@ package func codingKeysPlan(of stored: [StoredProperty]) throws -> CodingKeysPla
 package func decodeStatement(for prop: StoredProperty, plan: CodingKeysPlan?) -> String {
     let method = prop.isOptional ? "decodeIfPresent" : "decode"
     let keyPlan = plan?.keyPlan(for: prop) ?? .single(prop.name)
-    if prop.isMutable, let defaultValue = prop.defaultValue {
-        switch keyPlan {
-        case .aliases:
-            return """
-            if let aliasValue = try container.decodeIfPresent(\(prop.typeName).self, \(keyPlan.source)) {
-                self.\(prop.name) = aliasValue
-            } else {
-                self.\(prop.name) = \(defaultValue)
-            }
-            """
-        case .single:
-            return """
-            if container.contains(.\(prop.name)) {
-                self.\(prop.name) = try container.\(method)(\(prop.typeName).self, \(keyPlan.source))
-            } else {
-                self.\(prop.name) = \(defaultValue)
-            }
-            """
+    if prop.isMutable, prop.defaultValue != nil {
+        return """
+        if container.contains(\(keyPlan.containsSource)) {
+            self.\(prop.name) = try container.\(method)(\(prop.typeName).self, forKey: \(keyPlan.source))
         }
+        """
     }
 
-    return "self.\(prop.name) = try container.\(method)(\(prop.typeName).self, \(keyPlan.source))"
+    return "self.\(prop.name) = try container.\(method)(\(prop.typeName).self, forKey: \(keyPlan.source))"
 }
 
 // MARK: - MultiConstant

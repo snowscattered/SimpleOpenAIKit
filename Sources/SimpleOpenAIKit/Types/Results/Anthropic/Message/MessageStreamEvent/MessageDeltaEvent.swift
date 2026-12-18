@@ -22,6 +22,7 @@ public struct MessageDeltaUsage {
     public let cache_read_input_tokens: Int?
     public let input_tokens: Int?
     public let output_tokens: Int
+    public let output_tokens_details: MessageOutputTokensDetails?
     public let server_tool_use: MessageServerToolUsage?
 }
 @BaseModelNoWithExtra

@@ -26,9 +26,9 @@ public struct ResponseReasoningSummary {
 @PublicInit
 public struct ResponseReasoningItem {
     public static let type: String = "reasoning"
-    public var id: String?
+    public var id: String
     public var content: [ResponseReasoningContent]?
-    public var summary: [ResponseReasoningSummary]?
+    public var summary: [ResponseReasoningSummary] = []
     public var encrypted_content: String?
     public var status: ResponseItemStatusLiteral?
 }

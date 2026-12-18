@@ -65,7 +65,9 @@ struct MessageAsyncTests {
         for block in res.content {
             switch block {
             case .tool_use(let tool_use_block):
-                let data = try JSONEncoder().encode(tool_use_block.input)
+                let encoder = JSONEncoder()
+                encoder.outputFormatting = .withoutEscapingSlashes
+                let data = try encoder.encode(tool_use_block.input)
                 let arg = try JSONDecoder().decode(Tool.Arguments.self, from: data)
                 print(arg)
             default: continue

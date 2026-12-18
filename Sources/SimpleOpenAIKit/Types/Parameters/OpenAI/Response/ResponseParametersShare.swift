@@ -9,10 +9,14 @@ import Foundation
 import SimpleCodableMacro
 
 // MARK: - Item
-@SingleOrArray
-public enum ResponseInputOrItems {
-    case string(String)
-    case array([ResponseInputItem])
+@CodableLiteral
+public enum ResponsePromptCacheBreakpointModel: String {
+    case explicit
+}
+@BaseModelNoWithExtra
+@PublicInit
+public struct ResponsePromptCacheBreakpoint {
+    public var model: ResponsePromptCacheBreakpointModel
 }
 
 @CodableLiteral
@@ -136,6 +140,18 @@ public enum ResponseInclude: String {
     case code_interpreter_call_outputs = "code_interpreter_call.outputs"
     case reasoning_encrypted_content = "reasoning.encrypted_content"
     case message_output_text_logprobs = "message.output_text.logprobs"
+}
+
+// MARK: - Image
+@CodableLiteral
+public enum ResponseImageContextCompression: String {
+    case auto, enabled, disabled
+}
+
+@BaseModelNoWithExtra
+@PublicInit
+public struct ResponseImage {
+    public var context_compression: ResponseImageContextCompression
 }
 
 // MARK: - Context Management

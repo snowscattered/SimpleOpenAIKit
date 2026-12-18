@@ -11,13 +11,13 @@ import SimpleCodableMacro
 @PublicInit
 public struct ResponseTextTopLogprob {
     public let token: String?
-    public let logprob: Float?
+    public let logprob: Double?
 }
 @BaseModelNoWithExtra
 @PublicInit
 public struct ResponseTextLogprob {
     public let token: String
-    public let logprob: Float
+    public let logprob: Double
     public let top_logprobs: [ResponseTextTopLogprob]?
 }
 @BaseModelNoWithExtra

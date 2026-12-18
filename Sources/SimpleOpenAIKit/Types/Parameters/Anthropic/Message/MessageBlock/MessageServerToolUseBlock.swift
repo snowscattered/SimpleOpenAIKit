@@ -10,7 +10,7 @@ import SimpleCodableMacro
 
 // 定义 name 枚举
 @CodableLiteral
-public enum ServerToolUseName: String {
+public enum MessageServerToolUseName: String {
     case web_search
     case web_fetch
 //    case code_execution
@@ -25,8 +25,11 @@ public enum ServerToolUseName: String {
 public struct MessageServerToolUseBlock {
     public static let type: String = "server_tool_use"
     public var id: String
-    public var name: ServerToolUseName
+    public var name: MessageServerToolUseName
     public var input: [String: BaseType]
     public var caller: MessageCaller?
     public var cache_control: MessageCacheCreation?
+    
+    // Extension By Deepseek
+    public var kind: String?
 }

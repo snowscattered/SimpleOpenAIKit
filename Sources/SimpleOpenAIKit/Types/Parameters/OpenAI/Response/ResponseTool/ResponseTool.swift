@@ -14,13 +14,8 @@ public enum ResponseToolAllowedCallers: String {
     case direct, programmatic
 }
 
-@BaseModelWithExtra
-@PublicInit
-public struct ResponseBaseTool {
-    public var type: String
-}
-
-@CodableByConstant(defaultCase: "unowned")
+public typealias ResponseServeTool = ExtensionTypeParameters
+@CodableByConstant(defaultCase: "unkowned")
 @nonexhaustive
 public enum ResponseTool {
     case function(ResponseFunctionTool)
@@ -36,7 +31,7 @@ public enum ResponseTool {
     // case apply_patch()
     // case tool_search()
     // Extension OpenAI
-    case unowned(ResponseBaseTool)
+    case unkowned(ResponseServeTool)
 }
 
 // Add Simple Use

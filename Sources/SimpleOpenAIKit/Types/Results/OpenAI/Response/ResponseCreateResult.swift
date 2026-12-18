@@ -72,6 +72,7 @@ public enum ResponseStatus: String {
 public struct ResponseInputTokensDetails {
     public let cached_tokens: Int
     public var cache_write_tokens: Int = 0  // In OpenAI, is must
+    public let cache_write_tokens_details: [String: Int]?
 }
 @BaseModelWithExtra
 @PublicInit
@@ -93,8 +94,13 @@ public struct ResponseUsage {
 @nonexhaustive
 public enum ResponseOutputItem {
     case message(ResponseOutputMessage)  // Not Bind with ResponseInputItem
-    
     case reasoning(ResponseReasoningItem)
+    
+    case video_metadata_call(ResponseVideoMetadataCall)
+    case video_metadata_call_ouput(ResponseVideoMetadataCallOutput)
+    case video_read_call(ResponseVideoReadCall)
+    case video_read_call_output(ResponseVideoReadCallOutput)
+    
     case function_call(ResponseFunctionToolCallItem)
     case function_call_output(ResponseFunctionToolCallOutputItem)
     case custom_tool_call(ResponseCustomToolCallItem)
@@ -106,16 +112,21 @@ public enum ResponseOutputItem {
 extension ResponseOutputItem {
     public func toInputItem() -> ResponseInputItem {
         switch self {
-        case .message(let item):                 return .message(.OutputMessage(item))
-        case .reasoning(let item):               return .reasoning(item)
+        case .message(let item):                   return .message(.OutputMessage(item))
+        case .reasoning(let item):                 return .reasoning(item)
         
-        case .function_call(let item):           return .function_call(item)
-        case .function_call_output(let item):    return .function_call_output(item)
-        case .custom_tool_call(let item):        return .custom_tool_call(item)
-        case .custom_tool_call_output(let item): return .custom_tool_call_output(item)
-        case .web_search(let item):              return .web_search(item)
+        case .video_metadata_call(let item):       return .video_metadata_call(item)
+        case .video_metadata_call_ouput(let item): return .video_metadata_call_ouput(item)
+        case .video_read_call(let item):           return .video_read_call(item)
+        case .video_read_call_output(let item):    return .video_read_call_output(item)
             
-        case .unkowned(let item):                return .unkowned(item)
+        case .function_call(let item):             return .function_call(item)
+        case .function_call_output(let item):      return .function_call_output(item)
+        case .custom_tool_call(let item):          return .custom_tool_call(item)
+        case .custom_tool_call_output(let item):   return .custom_tool_call_output(item)
+        case .web_search(let item):                return .web_search(item)
+            
+        case .unkowned(let item):                  return .unkowned(item)
         }
     }
 }
@@ -125,7 +136,7 @@ extension ResponseOutputItem {
 public struct ResponseCreateResult {
     public static let object: String = "response"
     public let id: String
-    public let created_at: Float
+    public let created_at: Double
     public let error: ResponseError?
     public let incomplete_details: ResponseIncompleteDetails?
     public let instructions: String?
@@ -133,12 +144,12 @@ public struct ResponseCreateResult {
     public let model: String
     public let output: [ResponseOutputItem]
     public let parallel_tool_calls: Bool
-    public let temperature: Float?
+    public let temperature: Double?
     public let tool_choice: ResponseToolChoice
     public let tools: [ResponseTool]
-    public let top_p: Float?
+    public let top_p: Double?
     public let background: Bool?
-    public let completed_at: Float?
+    public let completed_at: Double?
     public let conversation: ResponseResultConversation?
     public let max_output_tokens: Int?
     public let max_tool_calls: Int?
