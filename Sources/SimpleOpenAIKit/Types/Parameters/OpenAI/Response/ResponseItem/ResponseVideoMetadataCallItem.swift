@@ -15,7 +15,7 @@ public enum ResponseVideoMetadataCallExecution: String {
 
 @BaseModelNoWithExtra
 @PublicInit
-public struct ResponseVideoMetadataCall {
+public struct ResponseVideoMetadataCallItem {
     public static let type: String = "video_metadata_call"
     public var id: String
     public var call_id: String

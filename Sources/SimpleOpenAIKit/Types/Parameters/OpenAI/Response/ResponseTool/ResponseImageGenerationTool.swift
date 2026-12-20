@@ -8,30 +8,26 @@
 import Foundation
 import SimpleCodableMacro
 
-@CodableLiteral
-public enum ResponseImageGenBackground: String {
-    case transparent, opaque, auto
-}
-
-@CodableLiteral
-public enum ResponseImageGenInputFidelity: String {
-    case high, low
-}
-
-@CodableLiteral
-public enum ResponseImageGenModeration: String {
-    case auto, low
-}
-
-@CodableLiteral
-public enum ResponseImageGenOutputFormat: String {
-    case png, webp, jpeg
-}
-
-@CodableLiteral
-public enum ResponseImageGenQuality: String {
-    case low, medium, high, auto
-}
+//@CodableLiteral
+//public enum ResponseImageGenBackground: String {
+//    case transparent, opaque, auto
+//}
+//@CodableLiteral
+//public enum ResponseImageGenInputFidelity: String {
+//    case high, low
+//}
+//@CodableLiteral
+//public enum ResponseImageGenModeration: String {
+//    case auto, low
+//}
+//@CodableLiteral
+//public enum ResponseImageGenOutputFormat: String {
+//    case png, webp, jpeg
+//}
+//@CodableLiteral
+//public enum ResponseImageGenQuality: String {
+//    case low, medium, high, xhigh, max, auto
+//}
 
 @BaseModelNoWithExtra
 @PublicInit
@@ -51,12 +47,12 @@ public struct ResponseImageGenerationTool {
     public var model: String?
     public var size: String?
     public var action: ResponseImageGenerationToolAction?
-    public var background: ResponseImageGenBackground?
-    public var input_fidelity: ResponseImageGenInputFidelity?
+    public var background: ImageBackground?
+    public var input_fidelity: ImageInputFidelity?
     public var input_image_mask: ResponseImageGenerationInputImageMask?
-    public var moderation: ResponseImageGenModeration?
+    public var moderation: ImageGenerateModeration?
     public var output_compression: Int?
-    public var output_format: ResponseImageGenOutputFormat?
+    public var output_format: ImageOutputFormat?
     public var partial_images: Int?
-    public var quality: ResponseImageGenQuality?
+    public var quality: ImageGenerateQuality?
 }

@@ -15,16 +15,20 @@ public enum ResponseInputItem {
     case message(ResponseMessageItem)
     case reasoning(ResponseReasoningItem)
     
-    case video_metadata_call(ResponseVideoMetadataCall)
-    case video_metadata_call_ouput(ResponseVideoMetadataCallOutput)
-    case video_read_call(ResponseVideoReadCall)
-    case video_read_call_output(ResponseVideoReadCallOutput)
-    
+    case additional_tools(ResponseAdditionalToolsItem)
     case function_call(ResponseFunctionToolCallItem)
     case function_call_output(ResponseFunctionToolCallOutputItem)
     case custom_tool_call(ResponseCustomToolCallItem)
     case custom_tool_call_output(ResponseCustomToolCallOutputItem)
     case web_search(ResponseWebSearchItem)
+    case image_generarion_call(ResponseImageGenerationCallItem)
+    case tool_search_call(ResponseToolSearchCall)
+    case tool_search_call_output(ResponseToolSearchOutputItem)
+    
+    case video_metadata_call(ResponseVideoMetadataCallItem)
+    case video_metadata_call_ouput(ResponseVideoMetadataCallOutputItem)
+    case video_read_call(ResponseVideoReadCallItem)
+    case video_read_call_output(ResponseVideoReadCallOutputItem)
     // Codex Agent Message
     case agent_message(ResponseAgentMessageItem)
     

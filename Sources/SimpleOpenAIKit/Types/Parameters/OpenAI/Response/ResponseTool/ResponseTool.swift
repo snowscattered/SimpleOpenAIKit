@@ -13,6 +13,11 @@ import SimpleCodableMacro
 public enum ResponseToolAllowedCallers: String {
     case direct, programmatic
 }
+@CodableLiteral
+public enum ResponseToolExecution: String {
+    case server, client
+}
+
 
 public typealias ResponseServeTool = ExtensionTypeParameters
 @CodableByConstant(defaultCase: "unkowned")
@@ -29,7 +34,8 @@ public enum ResponseTool {
     // case local_shell()
     // case mcp()
     // case apply_patch()
-    // case tool_search()
+    case tool_search(ResponseToolSearch)
+    case video_read(ResponseVideoReadTool)
     // Extension OpenAI
     case unkowned(ResponseServeTool)
 }

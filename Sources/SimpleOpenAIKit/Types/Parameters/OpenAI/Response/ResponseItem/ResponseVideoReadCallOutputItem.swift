@@ -1,5 +1,5 @@
 //
-//  ResponseVideoReadCallOutput.swift
+//  ResponseVideoReadCallOutputItem.swift
 //  SimpleOpenAIKit
 //
 //  Created by snowscattered on 2026/12/14.
@@ -10,7 +10,7 @@ import SimpleCodableMacro
 
 @BaseModelNoWithExtra
 @PublicInit
-public struct ResponseVideoReadCallOutput {
+public struct ResponseVideoReadCallOutputItem {
     public static let type: String = "video_read_call_output"
     public var id: String?
     public var call_id: String

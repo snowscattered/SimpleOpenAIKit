@@ -1,5 +1,5 @@
 //
-//  ResponseVideoReadCall.swift
+//  ResponseVideoReadCallItem.swift
 //  SimpleOpenAIKit
 //
 //  Created by snowscattered on 2026/12/14.
@@ -39,7 +39,7 @@ public enum ResponseVideoReadCallModalities: String {
 
 @BaseModelNoWithExtra
 @PublicInit
-public struct ResponseVideoReadCall {
+public struct ResponseVideoReadCallItem {
     public static let type: String = "video_read_call"
     public var id: String
     public var call_id: String
