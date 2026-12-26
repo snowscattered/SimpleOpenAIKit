@@ -13,7 +13,7 @@ import SimpleCodableMacro
 @Suite("SyncSessionTests")
 struct SyncSessionTests {
     let url = URL(string: "https://api.deepseek.com/v1/chat/completions")!
-    var payload: ChatParameters = .init(
+        var payload: ChatCompletionParameters = .init(
         model: "deepseek-v4-pro",
         messages: [
             .user("你是谁？")

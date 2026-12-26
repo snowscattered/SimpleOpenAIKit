@@ -96,10 +96,10 @@ public enum ResponseOutputItem {
     case message(ResponseOutputMessage)  // Not Bind with ResponseInputItem
     case reasoning(ResponseReasoningItem)
     
-    case video_metadata_call(ResponseVideoMetadataCall)
-    case video_metadata_call_ouput(ResponseVideoMetadataCallOutput)
-    case video_read_call(ResponseVideoReadCall)
-    case video_read_call_output(ResponseVideoReadCallOutput)
+    case video_metadata_call(ResponseVideoMetadataCallItem)
+    case video_metadata_call_ouput(ResponseVideoMetadataCallOutputItem)
+    case video_read_call(ResponseVideoReadCallItem)
+    case video_read_call_output(ResponseVideoReadCallOutputItem)
     
     case function_call(ResponseFunctionToolCallItem)
     case function_call_output(ResponseFunctionToolCallOutputItem)

@@ -80,7 +80,7 @@ public struct ResponseMessage {
 public struct ResponseOutputMessage {
     public static let type: String = "message"
     public static let role: String = "assistant"
-    public var id: String
+    public var id: String?
     public var content: [ResponseOutputMessageContent]
     public var status: ResponseItemStatusLiteral
     public var phase: ResponsePhase?

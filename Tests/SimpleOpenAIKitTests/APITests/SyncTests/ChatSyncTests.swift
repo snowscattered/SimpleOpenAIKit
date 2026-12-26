@@ -11,7 +11,7 @@ import Foundation
 
 @Suite("ChatSyncTests")
 struct ChatSyncTests {
-    let param: ChatParameters = .init(
+        let param: ChatCompletionParameters = .init(
         model: "deepseek-v4-pro",
         messages: [
             .user("who are you?"),

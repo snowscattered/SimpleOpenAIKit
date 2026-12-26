@@ -10,7 +10,7 @@ import Foundation
 public struct ResponseParseOutputMessage<T> {
     public static var type: String { "message" }
     public static var role: String { "assistant" }
-    public let id: String
+    public let id: String?
     public let content: [ResponseOutputMessageContent]
     public let status: ResponseItemStatusLiteral
     public let phase: ResponsePhase?
@@ -22,10 +22,10 @@ public enum ResponseParseOutputItem<T> {
     case message(ResponseParseOutputMessage<T>)
     case reasoning(ResponseReasoningItem)
     
-    case video_metadata_call(ResponseVideoMetadataCall)
-    case video_metadata_call_ouput(ResponseVideoMetadataCallOutput)
-    case video_read_call(ResponseVideoReadCall)
-    case video_read_call_output(ResponseVideoReadCallOutput)
+    case video_metadata_call(ResponseVideoMetadataCallItem)
+    case video_metadata_call_ouput(ResponseVideoMetadataCallOutputItem)
+    case video_read_call(ResponseVideoReadCallItem)
+    case video_read_call_output(ResponseVideoReadCallOutputItem)
     
     case function_call(ResponseFunctionToolCallItem)
     case function_call_output(ResponseFunctionToolCallOutputItem)

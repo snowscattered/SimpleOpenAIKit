@@ -13,7 +13,7 @@ import Foundation
 struct ResponseAsyncTests {
     let param: ResponseCreateParameters = .init(
         model: "deepseek-flash",
-        input: "who are you?",
+        input: "Write a 3,000-word essay",
     )
     @Test func asyncResponseData() async throws {
         let res = try await asyncClient.responses.create(
@@ -24,12 +24,24 @@ struct ResponseAsyncTests {
         print(res.output_text)
     }
     @Test func asyncResponseStream() async throws {
-        let res = try await asyncClient.responses.stream(
-            parameters: param
-        )
-        for try await chunk in res {
+//        let res = try await asyncClient.responses.stream(
+//            parameters: param
+//        )
+//        for try await chunk in res {
+//            print(chunk)
+//        }
+        
+        let clock = ContinuousClock()
+        var count = 0
+
+        let start = clock.now
+        for try await chunk in try await asyncClient.responses.stream(parameters: param) {
+            count += 1
             print(chunk)
         }
+        let total = clock.now - start
+
+        print("总耗时: \(total), 块数: \(count), 平均: \(total / max(count, 1))")
     }
     
     @Test func asyncWebSearchTest() async throws {

@@ -111,22 +111,25 @@ public enum ResponseToolChoice {
 public typealias ResponseReasoningEffort = OpenAIReasoningEffort
 
 @CodableLiteral
-public enum ResponseReasoningGenerateSummary: String {
-    case auto, concise, detailed
-}
-
-@CodableLiteral
 public enum ResponseReasoningContext: String {
     case auto, current_turn, all_turns
 }
+
+@CodableLiteral
+public enum ResponseReasoningSummaryLiteral: String {
+    case auto, concise, detailed
+}
+
+public typealias ResponseReasoningGenerateSummary = ResponseReasoningSummaryLiteral
+
 @BaseModelNoWithExtra
 @PublicInit
 public struct ResponseReasoning {
     public var effort: ResponseReasoningEffort? = ResponseReasoningEffort.none
     public var context: ResponseReasoningContext?
     public var mode: String?
+    public var summary: ResponseReasoningSummaryLiteral?
     public var generate_summary: ResponseReasoningGenerateSummary?
-    public var summary: ResponseReasoningSummary?
 }
 
 // MARK: - Include

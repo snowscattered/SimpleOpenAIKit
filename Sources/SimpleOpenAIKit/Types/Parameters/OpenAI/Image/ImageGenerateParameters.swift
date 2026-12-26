@@ -20,7 +20,7 @@ public enum ImageGenerateModeration: String {
 
 @CodableLiteral
 public enum ImageGenerateQuality: String {
-    case standard, hd, low, medium, high, auto
+    case low, medium, high, xhigh, max, auto, standard, hd
 }
 
 // MARK: - ImageGenerationParameters
