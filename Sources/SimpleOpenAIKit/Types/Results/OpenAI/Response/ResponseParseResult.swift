@@ -66,10 +66,10 @@ public struct ResponseParseResult<T> {
     public let metadata: OpenAIMetaData?
     public let model: String
     public let output: [ResponseParseOutputItem<T>]
-    public let parallel_tool_calls: Bool
+    public let parallel_tool_calls: Bool?
     public let temperature: Double?
-    public let tool_choice: ResponseToolChoice
-    public let tools: [ResponseTool]
+    public let tool_choice: ResponseToolChoice?
+    public let tools: [ResponseTool]?
     public let top_p: Double?
     public let background: Bool?
     public let completed_at: Double?
