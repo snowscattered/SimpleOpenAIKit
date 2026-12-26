@@ -1,5 +1,5 @@
 //
-//  ChatImageContent.swift
+//  ChatCompletionImageContent.swift
 //  SimpleOpenAIKit
 //
 //  Created by snow on 11/16/26.
@@ -10,21 +10,21 @@ import SimpleCodableMacro
 
 /// Image Content
 @CodableLiteral
-public enum ChatImageDetail: String {
+public enum ChatCompletionImageDetail: String {
     case auto, low, high
 }
 
 @BaseModelNoWithExtra
 @PublicInit
-public struct ChatImageURL {
+public struct ChatCompletionImageURL {
     public var url: String
-    public var detail: ChatImageDetail?
+    public var detail: ChatCompletionImageDetail?
 }
 
 @BaseModelNoWithExtra
 @PublicInit
-public struct ChatImageContent {
+public struct ChatCompletionImageContent {
     public static let type: String = "image_url"
-    public var image_url: ChatImageURL
+    public var image_url: ChatCompletionImageURL
     public var prompt_cache_breakpoint: PromptCacheBreakpoint?
 }

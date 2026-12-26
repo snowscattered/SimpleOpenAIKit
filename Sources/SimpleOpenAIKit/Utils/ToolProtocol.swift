@@ -12,7 +12,7 @@ import SimpleOpenAIKitMacro
 ///
 /// `Arguments` conforms to `MainArgument`, so the `@mainArgument` macro generates both the
 /// Codable members and the JSON schema sent to the provider. Registering a tool is therefore a
-/// single declaration: `ChatTool(MyTool.self)`, `ResponseTool(MyTool.self)`, `MessageTool(MyTool.self)`.
+/// single declaration: `ChatCompletionTool(MyTool.self)`, `ResponseTool(MyTool.self)`, `MessageTool(MyTool.self)`.
 public protocol ToolProtocol {
     /// The argument object the model produces, validated against the generated schema.
     associatedtype Arguments: MainArgument
@@ -47,7 +47,7 @@ public extension ToolProtocol {
         return try await call(arguments: arguments)
     }
 }
-public extension ChatTool {
+public extension ChatCompletionTool {
     /// Build the OpenAI Chat Completions tool declaration from a `ToolProtocol` type.
     init<T: ToolProtocol>(_: T.Type) {
         self = .function(.init(function: .init(

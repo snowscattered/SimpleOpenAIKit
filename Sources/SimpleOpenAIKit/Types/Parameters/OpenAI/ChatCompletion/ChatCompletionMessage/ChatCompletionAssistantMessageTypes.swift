@@ -1,5 +1,5 @@
 //
-//  ChatAssistantMessageTypes.swift
+//  ChatCompletionAssistantMessageTypes.swift
 //  SimpleOpenAIKit
 //
 //  Created by snow on 5/22/26.
@@ -10,7 +10,7 @@ import SimpleCodableMacro
 
 @BaseModelNoWithExtra
 @PublicInit
-public struct ChatAssistantAudio {
+public struct ChatCompletionAssistantAudio {
     public var id: String
     /// Result Field
     public let data: String?
@@ -19,62 +19,62 @@ public struct ChatAssistantAudio {
 }
 
 @CodableByConstant
-public enum ChatAssistantContent {
-    case text(ChatTextContent)
-    case refusal(ChatRefusalContent)
+public enum ChatCompletionAssistantContent {
+    case text(ChatCompletionTextContent)
+    case refusal(ChatCompletionRefusalContent)
 }
 @SingleOrArray
-public enum ChatStringOrAssistantContent {
+public enum ChatCompletionStringOrAssistantContent {
     case string(String)
-    case array([ChatAssistantContent])
+    case array([ChatCompletionAssistantContent])
 }
 
 @BaseModelNoWithExtra
 @PublicInit
-public struct ChatAssistantFunctionCall {
+public struct ChatCompletionAssistantFunctionCall {
     public var name: String
     public var arguments: String
 }
 
 @BaseModelNoWithExtra
 @PublicInit
-public struct ChatAssistantFunction {
+public struct ChatCompletionAssistantFunction {
     public var name: String
     public var arguments: String
 }
 
 @BaseModelNoWithExtra
 @PublicInit
-public struct ChatFunctionToolCall {
+public struct ChatCompletionFunctionToolCall {
     public static let type: String = "function"
     public var id: String
-    public var function: ChatAssistantFunction
+    public var function: ChatCompletionAssistantFunction
 }
 
 @BaseModelNoWithExtra
 @PublicInit
-public struct ChatAssistantCustom {
+public struct ChatCompletionAssistantCustom {
     public var input: String
     public var name: String
 }
 
 @BaseModelNoWithExtra
 @PublicInit
-public struct ChatCustomToolCall {
+public struct ChatCompletionCustomToolCall {
     public static let type: String = "custom"
     public var id: String
-    public var custom: ChatAssistantCustom
+    public var custom: ChatCompletionAssistantCustom
 }
 
 @CodableByConstant
-public enum ChatToolCall {
-    case function(ChatFunctionToolCall)
-    case custom(ChatCustomToolCall)
+public enum ChatCompletionToolCall {
+    case function(ChatCompletionFunctionToolCall)
+    case custom(ChatCompletionCustomToolCall)
 }
 
 @BaseModelNoWithExtra
 @PublicInit
-public struct ChatAnnotationURLCitation {
+public struct ChatCompletionAnnotationURLCitation {
     public var end_index: Int
     public var start_index: Int
     public var title: String
@@ -82,23 +82,23 @@ public struct ChatAnnotationURLCitation {
 }
 @BaseModelNoWithExtra
 @PublicInit
-public struct ChatAnnotation {
+public struct ChatCompletionAnnotation {
     public static let type: String = "url_citation"
-    public var url_citation: ChatAnnotationURLCitation
+    public var url_citation: ChatCompletionAnnotationURLCitation
 }
 
 // This is special because its results cannot be exhaustively enumerated outside the OpenAI library.
 @BaseModelWithExtra
 @PublicInit
-public struct ChatAssistantMessage {
+public struct ChatCompletionAssistantMessage {
     public static let role: String = "assistant"
-    public var audio: ChatAssistantAudio?
-    public var content: ChatStringOrAssistantContent?
-    public var function_call: ChatAssistantFunctionCall?
-    public var tool_calls: [ChatToolCall]?
+    public var audio: ChatCompletionAssistantAudio?
+    public var content: ChatCompletionStringOrAssistantContent?
+    public var function_call: ChatCompletionAssistantFunctionCall?
+    public var tool_calls: [ChatCompletionToolCall]?
     public var refusal: String?
     public var name: String?
     public var reasoning_content: String?
     /// Result Field
-    public let annotation: [ChatAnnotation]?
+    public let annotation: [ChatCompletionAnnotation]?
 }

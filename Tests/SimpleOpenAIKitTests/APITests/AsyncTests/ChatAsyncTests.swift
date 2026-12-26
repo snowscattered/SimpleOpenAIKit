@@ -11,7 +11,7 @@ import Foundation
 
 @Suite("ChatAsyncTests")
 struct ChatAsyncTests {
-    let param: ChatParameters = .init(
+        let param: ChatCompletionParameters = .init(
         model: "deepseek-v4-flash",
         messages: [
             .user("who are you？"),
@@ -110,7 +110,7 @@ struct ChatAsyncTests {
     @Test func asyncChatSchemaData() async throws {
         var parameters = param
         parameters.messages = [.user("Could you fetch the current weather for lat=40.7128, lon=-74.0060? Also tell me what it'll be like in 5 hours.")]
-        parameters.response_format = ChatResponseFormat(Schema.self)
+            parameters.response_format = ChatCompletionResponseFormat(Schema.self)
         let res = try await asyncClient.chat.completions.create(
             parameters: parameters,
         )
@@ -123,7 +123,7 @@ struct ChatAsyncTests {
     @Test func asyncChatSchemaStream() async throws {
         var parameters = param
         parameters.messages = [.user("Could you fetch the current weather for lat=40.7128, lon=-74.0060? Also tell me what it'll be like in 5 hours.")]
-        parameters.response_format = ChatResponseFormat(Schema.self)
+            parameters.response_format = ChatCompletionResponseFormat(Schema.self)
         let res = try await asyncClient.chat.completions.stream(
             parameters: parameters
         )

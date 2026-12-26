@@ -1,5 +1,5 @@
 //
-//  ChatSystemMessageTypes.swift
+//  ChatCompletionSystemMessageTypes.swift
 //  SimpleOpenAIKit
 //
 //  Created by snow on 5/22/26.
@@ -10,8 +10,8 @@ import SimpleCodableMacro
 
 @BaseModelNoWithExtra
 @PublicInit
-public struct ChatSystemMessage {
+public struct ChatCompletionSystemMessage {
     public static let role: String = "system"
-    public var content: ChatStringOrTextContent
+    public var content: ChatCompletionStringOrTextContent
     public var name: String?
 }

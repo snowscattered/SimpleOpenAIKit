@@ -1,5 +1,5 @@
 //
-//  ChatToolMessageTypes.swift
+//  ChatCompletionToolMessageTypes.swift
 //  SimpleOpenAIKit
 //
 //  Created by snow on 5/22/26.
@@ -10,8 +10,8 @@ import SimpleCodableMacro
 
 @BaseModelNoWithExtra
 @PublicInit
-public struct ChatToolMessage {
+public struct ChatCompletionToolMessage {
     public static let role: String = "tool"
     public var tool_call_id: String
-    public var content: ChatStringOrTextContent
+    public var content: ChatCompletionStringOrTextContent
 }

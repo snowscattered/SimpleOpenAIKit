@@ -17,8 +17,8 @@ struct OBJ: Codable & Sendable {
 @Suite("AsyncSessionTests")
 struct AsyncSessionTests {
     let url = URL(string: "https://api.deepseek.com/chat/completions")!
-    var payload: ChatParameters = {
-        var payload: ChatParameters = .init(
+        var payload: ChatCompletionParameters = {
+            var payload: ChatCompletionParameters = .init(
             model: "deepseek-v4-pro",
             messages: [
                 .user("你是谁？"),

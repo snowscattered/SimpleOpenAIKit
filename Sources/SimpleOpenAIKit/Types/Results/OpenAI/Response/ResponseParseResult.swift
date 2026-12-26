@@ -10,7 +10,7 @@ import Foundation
 public struct ResponseParseOutputMessage<T> {
     public static var type: String { "message" }
     public static var role: String { "assistant" }
-    public let id: String
+    public let id: String?
     public let content: [ResponseOutputMessageContent]
     public let status: ResponseItemStatusLiteral
     public let phase: ResponsePhase?

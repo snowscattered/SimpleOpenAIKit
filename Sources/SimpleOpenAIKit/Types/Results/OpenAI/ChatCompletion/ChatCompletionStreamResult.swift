@@ -1,5 +1,5 @@
 //
-//  ChatStreamResult.swift
+//  ChatCompletionStreamResult.swift
 //  SimpleOpenAIKit
 //
 //  Created by snow on 6/8/26.
@@ -10,7 +10,7 @@ import SimpleCodableMacro
 
 // Choice
 @CodableLiteral
-public enum ChatStreamChoiceRole: String {
+public enum ChatCompletionStreamChoiceRole: String {
     case developer
     case system
     case user
@@ -19,54 +19,54 @@ public enum ChatStreamChoiceRole: String {
 }
 @BaseModelNoWithExtra
 @PublicInit
-public struct ChatFunctionCallDelta {
+public struct ChatCompletionFunctionCallDelta {
     public let name: String?
     public let arguments: String?
 }
 @BaseModelNoWithExtra
 @PublicInit
-public struct ChatToolCallFunctionDelta {
+public struct ChatCompletionToolCallFunctionDelta {
     public let name: String?
     public let arguments: String?
 }
 @BaseModelNoWithExtra
 @PublicInit
-public struct ChatToolCallDelta {
+public struct ChatCompletionToolCallDelta {
     public var type: String? = "function"
     public let index: Int
     public let id: String?
-    public let function: ChatFunctionCallDelta?
+    public let function: ChatCompletionFunctionCallDelta?
 }
 @BaseModelNoWithExtra
 @PublicInit
-public struct ChatDelta{
+public struct ChatCompletionDelta{
     public let content: String?
-    public let function_call: ChatToolCallFunctionDelta?
+    public let function_call: ChatCompletionToolCallFunctionDelta?
     public let refusal: String?
-    public let role: ChatStreamChoiceRole?
-    public let tool_calls: [ChatToolCallDelta]?
+    public let role: ChatCompletionStreamChoiceRole?
+    public let tool_calls: [ChatCompletionToolCallDelta]?
     /// Extension OpenAI API
     public let reasoning_content: String?
 }
 @BaseModelNoWithExtra
 @PublicInit
-public struct ChatStreamChoice{
-    public let delta: ChatDelta
-    public let finish_reason: ChatChoiceFinshReason?
+public struct ChatCompletionStreamChoice{
+    public let delta: ChatCompletionDelta
+    public let finish_reason: ChatCompletionChoiceFinshReason?
     public let index: Int
-    public let logprobs: ChatLogprobs?
+    public let logprobs: ChatCompletionLogprobs?
 }
 
 // StreamResult
 @BaseModelNoWithExtra
 @PublicInit
-public struct ChatStreamResult {
+public struct ChatCompletionStreamResult {
     public static let object: String = "chat.completion"
     public let id: String
-    public let choices: [ChatStreamChoice]
+    public let choices: [ChatCompletionStreamChoice]
     public let created: Int
     public let model: String
-    public let service_tier: ChatServiceTier?
+    public let service_tier: ChatCompletionServiceTier?
     public let system_fingerprint: String?
-    public let usage: ChatUsage?
+    public let usage: ChatCompletionUsage?
 }

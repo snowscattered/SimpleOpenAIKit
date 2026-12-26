@@ -19,7 +19,7 @@ import SimpleOpenAIKitMacro
 /// ```
 ///
 /// `Weather` is then both the schema and the type the response decodes into, and constraining a
-/// response is a single declaration: `ChatResponseFormat(Weather.self)`,
+/// response is a single declaration: `ChatCompletionResponseFormat(Weather.self)`,
 /// `ResponseFormatTextConfig(Weather.self)`, `MessageJSONOutputFormat(Weather.self)`.
 /// Unlike `ToolProtocol` there is nothing to call: the provider returns the JSON and the caller
 /// decodes it into the type itself. One macro, one type and one schema cover both a tool and a
@@ -38,7 +38,7 @@ public protocol SchemaProtocol: Codable & Sendable {
     static var __strict: Bool? { get }
 }
 
-public extension ChatResponseFormat {
+public extension ChatCompletionResponseFormat {
     /// Build the OpenAI Chat Completions `response_format` from a `SchemaProtocol` type.
     init<T: SchemaProtocol>(_: T.Type) {
         self = .json_schema(.init(json_schema: .init(

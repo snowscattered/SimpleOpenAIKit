@@ -10,9 +10,9 @@ import Foundation
 public extension OpenAISyncAPIResource.ChatCompletionsSyncResource {
     /// Send a chat request and wait for the whole answer.
     func create(
-        parameters: ChatParameters,
+        parameters: ChatCompletionParameters,
         requestOptions: RequestOptions? = nil
-    ) throws -> ChatCreateResult {
+    ) throws -> ChatCompletionCreateResult {
         let url = try clientOption.getServerUrl(path: "/chat/completions")
         var nostreamingParameters = parameters
         nostreamingParameters.stream = false
@@ -25,11 +25,11 @@ public extension OpenAISyncAPIResource.ChatCompletionsSyncResource {
         )
     }
     
-    /// Send a chat request with `stream` enabled and iterate `ChatStreamResult` chunks.
+    /// Send a chat request with `stream` enabled and iterate `ChatCompletionStreamResult` chunks.
     func stream(
-        parameters: ChatParameters,
+        parameters: ChatCompletionParameters,
         requestOptions: RequestOptions? = nil
-    ) throws -> SyncThrowingStream<ChatStreamResult, any Error> {
+    ) throws -> SyncThrowingStream<ChatCompletionStreamResult, any Error> {
         let url = try clientOption.getServerUrl(path: "/chat/completions")
         var streamingParameters = parameters
         streamingParameters.stream = true
@@ -44,13 +44,13 @@ public extension OpenAISyncAPIResource.ChatCompletionsSyncResource {
     /// Send a chat request whose answer has to fit `parameters.response_format`, and decode it into
     /// that schema. `message.parsed` is `nil` when the answer carries no string content.
     func parse<T: SchemaProtocol>(
-        parameters: ChatParseParameters<T>,
+        parameters: ChatCompletionParseParameters<T>,
         requestOptions: RequestOptions? = nil
-    ) throws -> ChatParseResult<T> {
+    ) throws -> ChatCompletionParseResult<T> {
         let result = try self.create(
             parameters: parameters.createParameters,
             requestOptions: requestOptions
         )
-        return try ChatParseResult(result)
+        return try ChatCompletionParseResult(result)
     }
 }

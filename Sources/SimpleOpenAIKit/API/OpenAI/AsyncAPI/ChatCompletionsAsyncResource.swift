@@ -9,7 +9,7 @@ import Foundation
 
 public extension OpenAIAsyncAPIResource.ChatCompletionsAsyncResource {
     /// Send a chat request and wait for the whole answer.
-    func create(parameters: ChatParameters, requestOptions: RequestOptions? = nil) async throws -> ChatCreateResult {
+    func create(parameters: ChatCompletionParameters, requestOptions: RequestOptions? = nil) async throws -> ChatCompletionCreateResult {
         let url = try clientOption.getServerUrl(path: "/chat/completions")
         var nostreamingParameters = parameters
         nostreamingParameters.stream = false
@@ -21,8 +21,8 @@ public extension OpenAIAsyncAPIResource.ChatCompletionsAsyncResource {
             method: .post
         )
     }
-    /// Send a chat request with `stream` enabled and iterate `ChatStreamResult` chunks.
-    func stream(parameters: ChatParameters, requestOptions: RequestOptions? = nil) async throws -> AsyncThrowingStream<ChatStreamResult, any Error> {
+    /// Send a chat request with `stream` enabled and iterate `ChatCompletionStreamResult` chunks.
+    func stream(parameters: ChatCompletionParameters, requestOptions: RequestOptions? = nil) async throws -> AsyncThrowingStream<ChatCompletionStreamResult, any Error> {
         let url = try clientOption.getServerUrl(path: "/chat/completions")
         var streamingParameters = parameters
         streamingParameters.stream = true
@@ -37,13 +37,13 @@ public extension OpenAIAsyncAPIResource.ChatCompletionsAsyncResource {
     /// Send a chat request whose answer has to fit `parameters.response_format`, and decode it into
     /// that schema. `message.parsed` is `nil` when the answer carries no string content.
     func parse<T: SchemaProtocol>(
-        parameters: ChatParseParameters<T>,
+        parameters: ChatCompletionParseParameters<T>,
         requestOptions: RequestOptions? = nil
-    ) async throws -> ChatParseResult<T> {
-        let result: ChatCreateResult = try await self.create(
+    ) async throws -> ChatCompletionParseResult<T> {
+        let result: ChatCompletionCreateResult = try await self.create(
             parameters: parameters.createParameters,
             requestOptions: requestOptions
         )
-        return try ChatParseResult(result)
+        return try ChatCompletionParseResult(result)
     }
 }

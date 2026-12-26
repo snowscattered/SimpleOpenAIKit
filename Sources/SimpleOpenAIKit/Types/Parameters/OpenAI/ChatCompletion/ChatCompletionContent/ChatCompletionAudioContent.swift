@@ -1,5 +1,5 @@
 //
-//  ChatAudioContent.swift
+//  ChatCompletionAudioContent.swift
 //  SimpleOpenAIKit
 //
 //  Created by snow on 11/16/26.
@@ -10,21 +10,21 @@ import SimpleCodableMacro
 
 /// Audio Content
 @CodableLiteral
-public enum ChatInputAudioFormat: String {
+public enum ChatCompletionInputAudioFormat: String {
     case wav, mp3
 }
 
 @BaseModelNoWithExtra
 @PublicInit
-public struct ChatInputAudio {
+public struct ChatCompletionInputAudio {
     public var data: String
-    public var format: ChatInputAudioFormat?
+    public var format: ChatCompletionInputAudioFormat?
 }
 
 @BaseModelNoWithExtra
 @PublicInit
-public struct ChatAudioContent {
+public struct ChatCompletionAudioContent {
     public static let type: String = "input_audio"
-    public var input_audio: ChatInputAudio
+    public var input_audio: ChatCompletionInputAudio
     public var prompt_cache_breakpoint: PromptCacheBreakpoint?
 }

@@ -1,5 +1,5 @@
 //
-//  ChatContent.swift
+//  ChatCompletionContent.swift
 //  SimpleOpenAIKit
 //
 //  Created by snow on 11/16/26.
@@ -10,27 +10,27 @@ import SimpleCodableMacro
 
 @CodableByConstant(defaultCase: "custom")
 @nonexhaustive
-public enum ChatContent {
-    case text(ChatTextContent)
-    case image(ChatImageContent)
-    case audio(ChatAudioContent)
-    case file(ChatFileContent)
+public enum ChatCompletionContent {
+    case text(ChatCompletionTextContent)
+    case image(ChatCompletionImageContent)
+    case audio(ChatCompletionAudioContent)
+    case file(ChatCompletionFileContent)
     // Extension OpenAI
-    case video(ChatVideoContent)
-    case custom(ChatCustomContent)
+    case video(ChatCompletionVideoContent)
+    case custom(ChatCompletionCustomContent)
 }
 
-public extension ChatContent {
+public extension ChatCompletionContent {
     static func text(_ text: String) -> Self {
         .text(.init(text: text))
     }
-    static func image(_ url: String, detail: ChatImageDetail? = nil) -> Self {
+    static func image(_ url: String, detail: ChatCompletionImageDetail? = nil) -> Self {
         .image(.init(image_url: .init(url: url, detail: detail)))
     }
     static func video(_ url: String) -> Self {
         .video(.init(video_url: .init(url: url)))
     }
-    static func audio(_ data: String, format: ChatInputAudioFormat? = nil) -> Self {
+    static func audio(_ data: String, format: ChatCompletionInputAudioFormat? = nil) -> Self {
         .audio(.init(input_audio: .init(data: data, format: format)))
     }
     static func file(_ file_id: String) -> Self {
@@ -39,7 +39,7 @@ public extension ChatContent {
 }
 
 @SingleOrArray
-public enum ChatStringOrContent {
+public enum ChatCompletionStringOrContent {
     case string(String)
-    case array([ChatContent])
+    case array([ChatCompletionContent])
 }

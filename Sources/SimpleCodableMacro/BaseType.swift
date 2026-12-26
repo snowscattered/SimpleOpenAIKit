@@ -106,6 +106,14 @@ extension BaseType {
         case .null: return nil
         }
     }
+    public var JSONString: String {
+        get throws {
+            let encoder = JSONEncoder()
+            encoder.outputFormatting = [.sortedKeys, .prettyPrinted, .withoutEscapingSlashes]
+            let data = try encoder.encode(self)
+            return String(decoding: data, as: UTF8.self)
+        }
+    }
 }
 // MARK: - BaseModel
 /// Marker for a generated API model: `Codable`, `Sendable`, and able to dump itself as JSON.

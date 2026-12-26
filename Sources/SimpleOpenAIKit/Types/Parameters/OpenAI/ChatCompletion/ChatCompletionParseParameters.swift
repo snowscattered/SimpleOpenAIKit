@@ -1,5 +1,5 @@
 //
-//  ChatParseParameters.swift
+//  ChatCompletionParseParameters.swift
 //  SimpleOpenAIKit
 //
 //  Created by snowscattered on 2026/10/5.
@@ -9,45 +9,45 @@ import Foundation
 import SimpleCodableMacro
 
 @PublicInit
-public struct ChatParseParameters<T: SchemaProtocol> {
+public struct ChatCompletionParseParameters<T: SchemaProtocol> {
     public var model: String
-    public var messages: [ChatMessage]
+    public var messages: [ChatCompletionMessage]
     public var response_format: T.Type?
-    public var functions: [ChatFunction]?
-    public var function_call: ChatFunctionCall?
-    public var tools: [ChatTool]?
-    public var tool_choice: ChatToolChoice?
-    public var audio: ChatAudio?
+    public var functions: [ChatCompletionFunction]?
+    public var function_call: ChatCompletionFunctionCall?
+    public var tools: [ChatCompletionTool]?
+    public var tool_choice: ChatCompletionToolChoice?
+    public var audio: ChatCompletionAudio?
     public var temperature: Double?
     public var top_p: Double?
     public var frequency_penalty: Double?
     public var presence_penalty: Double?
     public var max_tokens: Int?
     public var parallel_tool_calls: Bool?
-    public var reasoning_effort: ChatReasoningEffort?
-    public var stream_options: ChatStreamOptions?
+    public var reasoning_effort: ChatCompletionReasoningEffort?
+    public var stream_options: ChatCompletionStreamOptions?
     public var stop: [String]?
-    public var modalities: [ChatModality]?
+    public var modalities: [ChatCompletionModality]?
     public var seed: Int?
-    public var web_search_options: ChatWebSearchOption?
-    public var metadata: ChatMetaData?
+    public var web_search_options: ChatCompletionWebSearchOption?
+    public var metadata: ChatCompletionMetaData?
     public var max_completion_tokens: Int?
     public var logit_bias: [String: Int]?
     public var logprobs: Bool?
     public var n: Int?
-    public var prediction: ChatPredictionContent?
+    public var prediction: ChatCompletionPredictionContent?
     public var prompt_cache_key: String?
-    public var prompt_cache_retention: ChatPromptCacheRetention?
+    public var prompt_cache_retention: ChatCompletionPromptCacheRetention?
     public var safety_identifier: String?
-    public var service_tier: ChatServiceTier?
+    public var service_tier: ChatCompletionServiceTier?
     public var store: Bool?
     public var top_logprobs: Int?
-    public var verbosity: ChatVerbosity?
+    public var verbosity: ChatCompletionVerbosity?
     public var user: String?
 }
 
-extension ChatParseParameters {
-    var createParameters: ChatParameters {
+extension ChatCompletionParseParameters {
+    var createParameters: ChatCompletionParameters {
         .init(
             model: self.model,
             messages: self.messages,
