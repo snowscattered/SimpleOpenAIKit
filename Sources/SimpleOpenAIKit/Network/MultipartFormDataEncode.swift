@@ -71,7 +71,7 @@ public class MultipartFormDataEncodeContainer {
     /// Attach `value` as one JSON document with an `application/json` content type.
     public func encodeJSON<Value: Encodable>(name: String, value: Value) throws {
         let encoder = JSONEncoder()
-        encoder.outputFormatting = .withoutEscapingSlashes
+        encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
         let data = try encoder.encode(value)
         self.parts.append(.init(name: name, part: .content(data, contentType: "application/json")))
     }
