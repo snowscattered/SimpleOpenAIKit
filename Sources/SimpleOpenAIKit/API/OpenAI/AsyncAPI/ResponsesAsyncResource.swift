@@ -200,7 +200,7 @@ public class AsyncResponseConnection: AsyncSequence, @unchecked Sendable {
         self.stream = stream
         self.iterator = stream.makeAsyncIterator()
         self.encoder = JSONEncoder()
-        self.encoder.outputFormatting = .withoutEscapingSlashes
+        self.encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
     }
     /// Iterate server events until the socket closes.
     public func makeAsyncIterator() -> AsyncStream<ResponseStreamResult>.AsyncIterator {
