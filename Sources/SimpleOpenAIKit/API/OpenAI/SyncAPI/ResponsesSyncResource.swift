@@ -200,7 +200,7 @@ public class SyncResponseConnection: Sequence, @unchecked Sendable {
         self.stream = stream
         self.iterator = stream.makeIterator()
         self.encoder = JSONEncoder()
-        self.encoder.outputFormatting = .withoutEscapingSlashes
+        self.encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
     }
     public func makeIterator() -> SyncStream<ResponseStreamResult>.Iterator {
         return stream.makeIterator()

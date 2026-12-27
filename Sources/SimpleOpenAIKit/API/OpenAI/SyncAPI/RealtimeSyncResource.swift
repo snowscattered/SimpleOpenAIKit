@@ -151,7 +151,7 @@ public class SyncRealtimeConnection: Sequence, @unchecked Sendable {
         self.stream = stream
         self.iterator = stream.makeIterator()
         self.encoder = JSONEncoder()
-        self.encoder.outputFormatting = .withoutEscapingSlashes
+        self.encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
     }
     /// Iterate server events until the socket closes.
     public func makeIterator() -> SyncStream<RealtimeEventResult>.Iterator {
