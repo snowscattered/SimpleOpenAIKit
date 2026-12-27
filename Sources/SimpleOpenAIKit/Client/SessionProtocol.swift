@@ -73,53 +73,43 @@ public extension SessionProtocol {
         hasFile: Bool = false,
     ) throws -> URLRequest {
         let encoder = JSONEncoder()
-        encoder.outputFormatting = .withoutEscapingSlashes
+        encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
         guard var components = URLComponents(url: url, resolvingAgainstBaseURL: false) else {
             throw URLError(.badURL)
         }
-        // Query - start with client.query as defaults
-        var query = clientOption.query
-        if method == .get {
-            let payloadMap = try? JSONDecoder().decode(Query.self, from: try encoder.encode(payload))
-            if let map = payloadMap {
-                query = query | map
-            }
+        var request = URLRequest(url: url)
+        var headers = clientOption.headers
+        if let extraHeaders = requestOptions?.extra_headers, !extraHeaders.isEmpty {
+            headers = headers | extraHeaders
         }
+        var query = clientOption.query
         if let extraQuery = requestOptions?.extra_query, !extraQuery.isEmpty {
             query = query | extraQuery
         }
-        components.queryItems = query.isEmpty ? nil : query.toURLQueryItems()
-        guard let finalURL = components.url else { throw URLError(.badURL) }
-        var request = URLRequest(url: finalURL)
-        // Header - start with client.headers as defaults
-        var headers = clientOption.headers
-        if let extra = requestOptions?.extra_headers, !extra.isEmpty {
-            headers = headers | extra
+        let body = requestOptions?.extra_body ?? [:]
+        switch (method, hasFile) {
+        case (.get, _):
+            let map = try JSONDecoder().decode(Query.self, from: try encoder.encode(payload))
+            query = query | map
+            request.httpBody = try encoder.encode(body)
+        case (_, true):
+            let encoder = MultipartFormDataEncodeContainer()
+            try encoder.encode(payload)
+            try encoder.encode(body)
+            request.httpBodyStream = encoder.serialize
+            request.allHTTPHeaderFields?["Content-Type"] = "multipart/form-data; boundary=\(encoder.boundary)"
+        case (_, false):
+            if !body.isEmpty {
+                let payloadMap = try JSONDecoder().decode(Body.self, from: try encoder.encode(payload))
+                request.httpBody = try encoder.encode(payloadMap | body)
+            } else { request.httpBody = try encoder.encode(payload) }
         }
         request.allHTTPHeaderFields = headers
-        // Body
-        if method != .get {
-            if hasFile {
-                let encoder = MultipartFormDataEncodeContainer()
-                try encoder.encode(payload)
-                if let extraBody = requestOptions?.extra_body, !extraBody.isEmpty {
-                    try encoder.encode(extraBody)
-                }
-                request.httpBodyStream = encoder.serialize
-                request.allHTTPHeaderFields?["Content-Type"] = "multipart/form-data; boundary=\(encoder.boundary)"
-            } else {
-                var payloadMap = (try? JSONDecoder().decode(Body.self, from: try encoder.encode(payload))) ?? [:]
-                if let extraBody = requestOptions?.extra_body, !extraBody.isEmpty {
-                    payloadMap = payloadMap | extraBody
-                }
-                request.httpBody = try encoder.encode(payloadMap)
-            }
-        } else {
-            if let extraBody = requestOptions?.extra_body, !extraBody.isEmpty {
-                request.httpBody = try encoder.encode(extraBody)
-            }
+        components.queryItems = query.isEmpty ? nil : query.toURLQueryItems()
+        guard let finalURL = components.url else {
+            throw URLError(.badURL)
         }
-        // Other
+        request.url = finalURL
         request.httpMethod = method.rawValue
         request.timeoutInterval = clientOption.timeout
         if let timeout = requestOptions?.timeout {
